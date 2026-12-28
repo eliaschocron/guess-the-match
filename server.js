@@ -82,7 +82,7 @@ function fansFor(capacity, cluesShown) {
 
 // ---------- Persistencia (JSON) ----------
 function emptyDb() {
-  return { games: [], sessions: {}, replays: {} };
+  return { games: [], sessions: {}, replays: {}, premiumInterest: [] };
 }
 function loadDb() {
   try {
@@ -91,6 +91,7 @@ function loadDb() {
     if (!Array.isArray(db.games)) db.games = [];
     if (!db.sessions) db.sessions = {};
     if (!db.replays) db.replays = {};
+    if (!Array.isArray(db.premiumInterest)) db.premiumInterest = [];
     return db;
   } catch {
     return emptyDb();
@@ -371,6 +372,7 @@ function ownerStats() {
     totalFans: wins.reduce((sum, g) => sum + (g.fans || 0), 0),
     cluesDistribution: dist,
     lastGames: games.slice(-15).reverse(),
+    premiumInterest: db.premiumInterest,
   };
 }
 
@@ -422,6 +424,10 @@ function ownerPage(res, stats) {
   const distRows = stats.cluesDistribution
     .map((n, i) => `<tr><td>Pista ${i + 1}</td><td>${n}</td></tr>`)
     .join("");
+  const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const interestRows = (stats.premiumInterest || [])
+    .map((x) => `<tr><td>${esc(x.email)}</td><td>${esc(x.at)}</td><td>${esc(x.lang)}</td></tr>`)
+    .join("");
   const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guess the Match — Estadísticas del propietario</title>
@@ -444,6 +450,8 @@ table{border-collapse:collapse;width:100%;max-width:820px}td,th{border-bottom:1p
 <h2>Distribución de aciertos por pista</h2>
 <table><tr><th>Resuelto en</th><th>Partidas</th></tr>${distRows}
 <tr><td>Sin resolver (derrotas)</td><td>${stats.failed}</td></tr></table>
+<h2>Avisos Premium (${(stats.premiumInterest || []).length})</h2>
+<table><tr><th>Correo</th><th>Cuándo</th><th>Idioma</th></tr>${interestRows || '<tr><td colspan="3">Todavía nadie ha pedido aviso.</td></tr>'}</table>
 <h2>Últimas partidas registradas</h2>
 <table><tr><th>Cuándo</th><th>Fecha</th><th>Partido</th><th>Resultado</th><th>Pista</th><th>Fans</th><th>Idioma</th></tr>${rows || '<tr><td colspan="7">Todavía no hay partidas registradas.</td></tr>'}</table>
 </body></html>`;
@@ -476,6 +484,24 @@ const server = http.createServer(async (req, res) => {
       // Catálogo Premium «por equipo»: público, solo conteos (sin respuestas).
       if (pathname === "/api/premium" && req.method === "GET") {
         return sendJson(res, 200, premiumCatalog());
+      }
+      // Lista de avisos Premium: guarda el correo de quien pide que le avisen
+      // cuando Premium salga. Sin playerId: vale para cualquier visitante.
+      if (pathname === "/api/premium-interest" && req.method === "POST") {
+        const b = await readBody(req);
+        const email = String(b.email || "").trim().toLowerCase();
+        if (email.length > 120 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) {
+          return sendJson(res, 400, { error: "Invalid email" });
+        }
+        if (!db.premiumInterest.some((x) => x.email === email)) {
+          db.premiumInterest.push({
+            email,
+            at: new Date().toISOString(),
+            lang: b.lang === "es" ? "es" : "en",
+          });
+          saveDbNow();
+        }
+        return sendJson(res, 200, { ok: true, count: db.premiumInterest.length });
       }
       const body = req.method === "POST" ? await readBody(req) : {};
       const playerId = body.playerId || url.searchParams.get("playerId") || "";

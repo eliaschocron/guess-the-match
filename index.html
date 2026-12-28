@@ -86,6 +86,14 @@
     <p class="small" id="teamStatus" role="status" style="text-align:center;min-height:18px"></p>
     <button class="primary" id="goPremium" type="button" disabled></button>
     <p class="small" id="byTeamNote" style="text-align:center"></p>
+    <div id="interestBox" style="margin-top:14px">
+      <p class="small" id="interestText" style="text-align:center"></p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <input id="interestEmail" type="email" autocomplete="email" style="background:#0e1e38;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;min-width:230px">
+        <button class="primary" id="interestBtn" type="button" style="width:auto;padding:10px 16px;margin:0"></button>
+      </div>
+      <p class="small" id="interestMsg" role="status" style="text-align:center;min-height:18px"></p>
+    </div>
     <button class="ghost" id="backToday" type="button"></button>
   </div>
 
@@ -174,6 +182,12 @@ const T = {
     randomBody: "Play match after match from the whole bank, dealt at random — no daily limit. Tap the card to preview the mode.",
     randomTile: "Random matches",
     playRandom: "Play a random match",
+    interestText: "Want to know the day Premium opens? Leave your email:",
+    interestBtn: "Notify me when Premium launches",
+    interestPlaceholder: "you@email.com",
+    interestThanks: "You're on the list — we'll email you when Premium launches.",
+    interestInvalid: "That email doesn't look right — check it and try again.",
+    interestError: "Something went wrong — try again in a moment.",
     clubsLabel: "Clubs", nationsLabel: "National teams",
     matchesInBank: (n) => n === 1 ? "1 match in the bank" : n + " matches in the bank",
     moreMatchesComing: "More matches coming soon",
@@ -225,6 +239,12 @@ const T = {
     randomBody: "Juega un partido tras otro de todo el banco, repartidos al azar, sin límite diario. Toca la tarjeta para ver el modo.",
     randomTile: "Partidos al azar",
     playRandom: "Jugar un partido al azar",
+    interestText: "¿Quieres saberlo el día que abra Premium? Deja tu correo:",
+    interestBtn: "Avísame cuando salga Premium",
+    interestPlaceholder: "tu@correo.com",
+    interestThanks: "Ya estás en la lista: te escribiremos cuando salga Premium.",
+    interestInvalid: "Ese correo no parece válido: revísalo e inténtalo otra vez.",
+    interestError: "Algo ha fallado: inténtalo de nuevo en un momento.",
     clubsLabel: "Clubes", nationsLabel: "Selecciones",
     matchesInBank: (n) => n === 1 ? "1 partido en el banco" : n + " partidos en el banco",
     moreMatchesComing: "Más partidos próximamente",
@@ -305,6 +325,9 @@ function render() {
   $("byTeamBody").textContent = s.byTeamBody;
   $("randomTitle").textContent = s.randomTitle;
   $("randomBody").textContent = s.randomBody;
+  $("interestText").textContent = s.interestText;
+  $("interestBtn").textContent = s.interestBtn;
+  $("interestEmail").placeholder = s.interestPlaceholder;
   $("clubsLabel").textContent = s.clubsLabel;
   $("nationsLabel").textContent = s.nationsLabel;
   $("byTeamNote").textContent = s.byTeamLockedNote;
@@ -522,6 +545,32 @@ $("shareBtn").addEventListener("click", async () => {
   catch { $("msg").textContent = text; }
 });
 $("tabPractice").addEventListener("click", () => { $("practiceCard").classList.remove("hidden"); $("tabPractice").classList.add("on"); $("tabToday").classList.remove("on"); loadPremium(); });
+
+$("interestBtn").addEventListener("click", async () => {
+  const s = t();
+  const input = $("interestEmail");
+  const msg = $("interestMsg");
+  const email = input.value.trim();
+  msg.textContent = "";
+  try {
+    const res = await fetch("/api/premium-interest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, lang }),
+    });
+    if (res.ok) {
+      msg.textContent = s.interestThanks;
+      input.value = "";
+      $("interestBtn").disabled = true;
+    } else if (res.status === 400) {
+      msg.textContent = s.interestInvalid;
+    } else {
+      msg.textContent = s.interestError;
+    }
+  } catch {
+    msg.textContent = s.interestError;
+  }
+});
 $("backToday").addEventListener("click", () => { $("practiceCard").classList.add("hidden"); $("tabToday").classList.add("on"); $("tabPractice").classList.remove("on"); });
 $("tabToday").addEventListener("click", () => { $("practiceCard").classList.add("hidden"); $("tabToday").classList.add("on"); $("tabPractice").classList.remove("on"); if (mode === "replay") loadToday(); });
 $("langEn").addEventListener("click", () => { lang = "en"; localStorage.setItem("gtm-lang", "en"); loadToday(); });
