@@ -13,6 +13,7 @@
 "use strict";
 
 const http = require("http");
+const https = require("https");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
@@ -117,6 +118,131 @@ function saveDbNow() {
   const tmp = DB_FILE + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
   fs.renameSync(tmp, DB_FILE);
+}
+
+// ---------- Lista Premium externa (repo privado de GitHub) ----------
+// El disco de Render (plan Free) es efímero y se borra al reiniciar o
+// redesplegar, así que la lista de avisos Premium se guarda en un repo
+// privado de GitHub mediante su API de Contents, donde sobrevive a todo.
+// Variables de entorno: GH_TOKEN (token con Contents read/write solo en ese
+// repo), GH_REPO («usuario/repo») y GH_FILE (ruta del JSON en el repo).
+// Sin esas variables, la lista vive solo en games.json, como antes.
+const GH_TOKEN = process.env.GH_TOKEN || "";
+const GH_REPO = process.env.GH_REPO || "";
+const GH_FILE = process.env.GH_FILE || "premium-interest.json";
+const GH_ON = Boolean(GH_TOKEN && GH_REPO);
+let interestCache = null; // null = aún no cargada desde GitHub
+let interestSha = null;
+
+function ghRequest(method, path, payload) {
+  return new Promise((resolve, reject) => {
+    const data = payload ? JSON.stringify(payload) : null;
+    const req = https.request(
+      {
+        hostname: "api.github.com",
+        path,
+        method,
+        headers: {
+          Authorization: "Bearer " + GH_TOKEN,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "guess-the-match-server",
+          "X-GitHub-Api-Version": "2022-11-28",
+          ...(data
+            ? { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(data) }
+            : {}),
+        },
+      },
+      (res) => {
+        let buf = "";
+        res.on("data", (c) => (buf += c));
+        res.on("end", () => {
+          let json = null;
+          try {
+            json = buf ? JSON.parse(buf) : null;
+          } catch {
+            /* respuesta no JSON */
+          }
+          resolve({ status: res.statusCode, json });
+        });
+      }
+    );
+    req.on("error", reject);
+    if (data) req.write(data);
+    req.end();
+  });
+}
+
+async function ghLoadInterest() {
+  const r = await ghRequest("GET", `/repos/${GH_REPO}/contents/${GH_FILE}`);
+  if (r.status === 200 && r.json && r.json.content) {
+    const parsed = JSON.parse(Buffer.from(r.json.content, "base64").toString("utf8"));
+    interestCache = Array.isArray(parsed) ? parsed : [];
+    interestSha = r.json.sha || null;
+  } else if (r.status === 404) {
+    interestCache = [];
+    interestSha = null;
+  } else {
+    throw new Error("GitHub GET " + r.status);
+  }
+  return interestCache;
+}
+
+async function ghSaveInterest() {
+  const put = () => {
+    const payload = {
+      message: "Lista Premium: actualización",
+      content: Buffer.from(JSON.stringify(interestCache, null, 2), "utf8").toString("base64"),
+    };
+    if (interestSha) payload.sha = interestSha;
+    return ghRequest("PUT", `/repos/${GH_REPO}/contents/${GH_FILE}`, payload);
+  };
+  let r = await put();
+  if (r.status === 409 || r.status === 422) {
+    // El archivo cambió por fuera: recargar, fusionar por correo y reintentar.
+    const mine = interestCache;
+    await ghLoadInterest();
+    for (const x of mine) {
+      if (!interestCache.some((y) => y.email === x.email)) interestCache.push(x);
+    }
+    r = await put();
+  }
+  if (r.status === 200 || r.status === 201) {
+    if (r.json && r.json.content && r.json.content.sha) interestSha = r.json.content.sha;
+    return true;
+  }
+  console.error("[premium-interest] GitHub PUT devolvió " + r.status);
+  return false;
+}
+
+async function addPremiumInterest(email, lang) {
+  const entry = { email, at: new Date().toISOString(), lang };
+  if (GH_ON) {
+    try {
+      if (interestCache === null) await ghLoadInterest();
+      if (interestCache.some((x) => x.email === email)) return interestCache.length;
+      interestCache.push(entry);
+      if (await ghSaveInterest()) return interestCache.length;
+      throw new Error("no se pudo guardar en GitHub");
+    } catch (e) {
+      console.error("[premium-interest] GitHub no disponible, guardo en local:", e.message);
+    }
+  }
+  if (!db.premiumInterest.some((x) => x.email === email)) {
+    db.premiumInterest.push(entry);
+    saveDbNow();
+  }
+  return db.premiumInterest.length;
+}
+
+function currentInterestList() {
+  if (GH_ON && interestCache) return interestCache;
+  return db.premiumInterest;
+}
+
+if (GH_ON) {
+  ghLoadInterest()
+    .then((list) => console.log(`[premium-interest] lista externa cargada: ${list.length} correos`))
+    .catch((e) => console.error("[premium-interest] carga inicial falló:", e.message));
 }
 
 // ---------- Utilidades del juego ----------
@@ -372,7 +498,7 @@ function ownerStats() {
     totalFans: wins.reduce((sum, g) => sum + (g.fans || 0), 0),
     cluesDistribution: dist,
     lastGames: games.slice(-15).reverse(),
-    premiumInterest: db.premiumInterest,
+    premiumInterest: currentInterestList(),
   };
 }
 
@@ -493,15 +619,8 @@ const server = http.createServer(async (req, res) => {
         if (email.length > 120 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) {
           return sendJson(res, 400, { error: "Invalid email" });
         }
-        if (!db.premiumInterest.some((x) => x.email === email)) {
-          db.premiumInterest.push({
-            email,
-            at: new Date().toISOString(),
-            lang: b.lang === "es" ? "es" : "en",
-          });
-          saveDbNow();
-        }
-        return sendJson(res, 200, { ok: true, count: db.premiumInterest.length });
+        const count = await addPremiumInterest(email, b.lang === "es" ? "es" : "en");
+        return sendJson(res, 200, { ok: true, count });
       }
       const body = req.method === "POST" ? await readBody(req) : {};
       const playerId = body.playerId || url.searchParams.get("playerId") || "";
