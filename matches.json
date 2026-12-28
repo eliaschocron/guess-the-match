@@ -1,0 +1,948 @@
+{
+  "teams": [
+    "AC Milan",
+    "Ajax",
+    "Argentina",
+    "Arsenal",
+    "AS Roma",
+    "Atlético Madrid",
+    "Barcelona",
+    "Bayern Munich",
+    "Benfica",
+    "Borussia Dortmund",
+    "Brazil",
+    "Celtic",
+    "Chelsea",
+    "Croatia",
+    "England",
+    "France",
+    "Galatasaray",
+    "Germany",
+    "Inter",
+    "Italy",
+    "Juventus",
+    "Leeds United",
+    "Liverpool",
+    "Manchester City",
+    "Manchester United",
+    "Monaco",
+    "Napoli",
+    "Netherlands",
+    "Paris Saint-Germain",
+    "Porto",
+    "Portugal",
+    "Queens Park Rangers",
+    "Real Madrid",
+    "Sevilla",
+    "Spain",
+    "Tottenham Hotspur",
+    "Uruguay",
+    "Valencia"
+  ],
+  "competitions": [
+    "Bundesliga",
+    "Copa América",
+    "Copa del Rey",
+    "FA Cup",
+    "FIFA World Cup",
+    "La Liga",
+    "Ligue 1",
+    "Premier League",
+    "Serie A",
+    "UEFA Champions League",
+    "UEFA Euro",
+    "UEFA Europa League"
+  ],
+  "years": [
+    "1950",
+    "1966",
+    "1995",
+    "1999",
+    "2004",
+    "2005",
+    "2007",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2022"
+  ],
+  "matches": [
+    {
+      "id": "cardiff-2017",
+      "home": "Juventus",
+      "away": "Real Madrid",
+      "comp": "UEFA Champions League",
+      "year": "2017",
+      "score": "1–4",
+      "venue": "Millennium Stadium, Cardiff",
+      "capacity": 74500,
+      "goals": "Mandžukić 27' — Ronaldo 20', 64', Casemiro 61', Asensio 90'",
+      "fact": "Real Madrid became the first team to retain the Champions League in its modern era.",
+      "clues": [
+        "Cristiano Ronaldo scored twice.",
+        "A player was sent off after picking up two yellow cards in under 20 minutes on the pitch.",
+        "Both teams scored.",
+        "One of the goals was a spectacular overhead kick.",
+        "It was the final of Europe's biggest club competition.",
+        "It was played in Cardiff."
+      ],
+      "cluesEs": [
+        "Cristiano Ronaldo marcó dos goles.",
+        "Un jugador fue expulsado tras ver dos tarjetas amarillas en menos de 20 minutos sobre el campo.",
+        "Marcaron los dos equipos.",
+        "Uno de los goles fue una chilena espectacular.",
+        "Fue la final de la mayor competición de clubes de Europa.",
+        "Se jugó en Cardiff."
+      ],
+      "factEs": "El Real Madrid se convirtió en el primer equipo en revalidar la Champions League en su era moderna."
+    },
+    {
+      "id": "joburg-2010",
+      "home": "Spain",
+      "away": "Netherlands",
+      "comp": "FIFA World Cup",
+      "year": "2010",
+      "score": "1–0 (after extra time)",
+      "venue": "Soccer City, Johannesburg",
+      "capacity": 94736,
+      "goals": "Iniesta 116'",
+      "fact": "Spain became the first European team to win a World Cup held outside Europe.",
+      "clues": [
+        "The match was decided in extra time.",
+        "A player was sent off in extra time.",
+        "The referee showed more than ten yellow cards.",
+        "One of the teams won its first ever World Cup.",
+        "The winning goal was scored by a midfielder who dedicated it to a close friend who had passed away the year before.",
+        "It was played in Johannesburg."
+      ],
+      "cluesEs": [
+        "El partido se decidió en la prórroga.",
+        "Un jugador fue expulsado en la prórroga.",
+        "El árbitro mostró más de diez tarjetas amarillas.",
+        "Uno de los equipos ganó su primer Mundial.",
+        "El gol de la victoria lo marcó un centrocampista que se lo dedicó a un amigo íntimo fallecido el año anterior.",
+        "Se jugó en Johannesburgo."
+      ],
+      "factEs": "España se convirtió en la primera selección europea en ganar un Mundial celebrado fuera de Europa."
+    },
+    {
+      "id": "istanbul-2005",
+      "home": "AC Milan",
+      "away": "Liverpool",
+      "comp": "UEFA Champions League",
+      "year": "2005",
+      "score": "3–3 (Liverpool won 3–2 on penalties)",
+      "venue": "Atatürk Olympic Stadium, Istanbul",
+      "capacity": 76092,
+      "goals": "Maldini 1', Crespo 39', 44' — Gerrard 54', Šmicer 56', Alonso 60'",
+      "fact": "The 'Miracle of Istanbul' — still the greatest comeback in a European Cup final.",
+      "clues": [
+        "At half-time, the score was 3–0.",
+        "The team losing 3–0 scored three times in six second-half minutes.",
+        "It was decided by a penalty shootout.",
+        "A 36-year-old defender scored in the very first minute.",
+        "It was the final of Europe's biggest club competition.",
+        "It was played in Istanbul."
+      ],
+      "cluesEs": [
+        "Al descanso, el marcador era de 3–0.",
+        "El equipo que perdía 3–0 marcó tres goles en seis minutos de la segunda parte.",
+        "Se decidió en la tanda de penaltis.",
+        "Un defensa de 36 años marcó en el primer minuto.",
+        "Fue la final de la mayor competición de clubes de Europa.",
+        "Se jugó en Estambul."
+      ],
+      "factEs": "El «Milagro de Estambul» — todavía la mayor remontada en una final de la Copa de Europa."
+    },
+    {
+      "id": "remontada-2017",
+      "home": "Barcelona",
+      "away": "Paris Saint-Germain",
+      "comp": "UEFA Champions League",
+      "year": "2017",
+      "score": "6–1",
+      "venue": "Camp Nou, Barcelona",
+      "capacity": 99354,
+      "goals": "Suárez 3', Kurzawa (og) 40', Messi (pen) 50', Neymar 88', 90+1' (pen), Sergi Roberto 90+5' — Cavani 62'",
+      "fact": "'La Remontada' — the greatest comeback in Champions League history.",
+      "clues": [
+        "The first leg had finished 4–0 to the team that ended up eliminated.",
+        "The away side scored to make it 3–1 on the night — and it still wasn't enough.",
+        "Three goals were scored from the 88th minute onwards.",
+        "The decisive goal was scored by a homegrown player in the 95th minute.",
+        "It was a Champions League round-of-16 tie.",
+        "It was played at Camp Nou."
+      ],
+      "cluesEs": [
+        "La ida había terminado 4–0 a favor del equipo que acabó eliminado.",
+        "El equipo visitante marcó el 3–1 de la noche — y aun así no le bastó.",
+        "Se marcaron tres goles a partir del minuto 88.",
+        "El gol decisivo lo marcó un canterano en el minuto 95.",
+        "Fue una eliminatoria de octavos de final de la Champions League.",
+        "Se jugó en el Camp Nou."
+      ],
+      "factEs": "«La Remontada» — la mayor remontada de la historia de la Champions League."
+    },
+    {
+      "id": "lusail-2022",
+      "home": "Argentina",
+      "away": "France",
+      "comp": "FIFA World Cup",
+      "year": "2022",
+      "score": "3–3 (Argentina won 4–2 on penalties)",
+      "venue": "Lusail Stadium, Qatar",
+      "capacity": 88966,
+      "goals": "Messi 23' (pen), 108', Di María 36' — Mbappé 80' (pen), 81', 118' (pen)",
+      "fact": "Widely considered the greatest World Cup final ever played.",
+      "clues": [
+        "A player scored a hat-trick — and still lost.",
+        "It finished 3–3 and was decided on penalties.",
+        "Both teams scored in extra time.",
+        "Lionel Messi scored twice.",
+        "It was the World Cup final.",
+        "It was played in Lusail, Qatar."
+      ],
+      "cluesEs": [
+        "Un jugador marcó un triplete — y aun así perdió.",
+        "Terminó 3–3 y se decidió en los penaltis.",
+        "Los dos equipos marcaron en la prórroga.",
+        "Lionel Messi marcó dos goles.",
+        "Fue la final del Mundial.",
+        "Se jugó en Lusail, Catar."
+      ],
+      "factEs": "Considerada por muchos la mejor final de un Mundial de la historia."
+    },
+    {
+      "id": "aguero-2012",
+      "home": "Manchester City",
+      "away": "Queens Park Rangers",
+      "comp": "Premier League",
+      "year": "2012",
+      "score": "3–2",
+      "venue": "Etihad Stadium, Manchester",
+      "capacity": 47805,
+      "goals": "Zabaleta 39', Džeko 90+2', Agüero 90+4' — Cissé 48', Mackie 66'",
+      "fact": "Agüero's 93:20 goal is the most famous moment in Premier League history.",
+      "clues": [
+        "The winning goal was scored in the 94th minute.",
+        "That goal won the league title on goal difference.",
+        "The winning team trailed 2–1 going into stoppage time.",
+        "Sergio Agüero scored the winner.",
+        "It was the final day of the Premier League season.",
+        "It was played in Manchester."
+      ],
+      "cluesEs": [
+        "El gol de la victoria se marcó en el minuto 94.",
+        "Ese gol dio el título de liga por la diferencia de goles.",
+        "El equipo ganador perdía 2–1 al llegar al tiempo añadido.",
+        "Sergio Agüero marcó el gol de la victoria.",
+        "Fue la última jornada de la temporada de la Premier League.",
+        "Se jugó en Mánchester."
+      ],
+      "factEs": "El gol de Agüero en el 93:20 es el momento más famoso de la historia de la Premier League."
+    },
+    {
+      "id": "campnou-1999",
+      "home": "Manchester United",
+      "away": "Bayern Munich",
+      "comp": "UEFA Champions League",
+      "year": "1999",
+      "score": "2–1",
+      "venue": "Camp Nou, Barcelona",
+      "capacity": 99354,
+      "goals": "Sheringham 90+1', Solskjær 90+3' — Basler 6'",
+      "fact": "United completed the Treble with two goals in three stoppage-time minutes.",
+      "clues": [
+        "The losing team still led 1–0 in the 90th minute.",
+        "Two substitutes scored in stoppage time.",
+        "Both winning goals came from corners.",
+        "The winners completed a historic treble that season.",
+        "It was the Champions League final.",
+        "It was played at Camp Nou."
+      ],
+      "cluesEs": [
+        "El equipo perdedor aún ganaba 1–0 en el minuto 90.",
+        "Dos suplentes marcaron en el tiempo añadido.",
+        "Los dos goles de la victoria llegaron tras saques de esquina.",
+        "Los ganadores completaron un triplete histórico esa temporada.",
+        "Fue la final de la Champions League.",
+        "Se jugó en el Camp Nou."
+      ],
+      "factEs": "El United completó el triplete con dos goles en tres minutos del tiempo añadido."
+    },
+    {
+      "id": "mineirazo-2014",
+      "home": "Brazil",
+      "away": "Germany",
+      "comp": "FIFA World Cup",
+      "year": "2014",
+      "score": "1–7",
+      "venue": "Mineirão, Belo Horizonte",
+      "capacity": 58259,
+      "goals": "Oscar 90' — Müller 11', Klose 23', Kroos 24', 26', Khedira 29', Schürrle 69', 79'",
+      "fact": "The 'Mineirazo' — Brazil's heaviest ever defeat, in a World Cup on home soil.",
+      "clues": [
+        "After 29 minutes, the score was already 0–5.",
+        "A striker became the all-time top scorer in World Cup history during this match.",
+        "Both teams scored.",
+        "It was a World Cup semi-final.",
+        "The host nation conceded seven goals.",
+        "It was played in Belo Horizonte."
+      ],
+      "cluesEs": [
+        "A los 29 minutos, el marcador ya era de 0–5.",
+        "Un delantero se convirtió en el máximo goleador de la historia de los Mundiales en este partido.",
+        "Marcaron los dos equipos.",
+        "Fue una semifinal del Mundial.",
+        "La selección anfitriona encajó siete goles.",
+        "Se jugó en Belo Horizonte."
+      ],
+      "factEs": "El «Mineirazo» — la derrota más abultada de Brasil, en un Mundial en su propio país."
+    },
+    {
+      "id": "paris-2016",
+      "home": "France",
+      "away": "Portugal",
+      "comp": "UEFA Euro",
+      "year": "2016",
+      "score": "0–1 (after extra time)",
+      "venue": "Stade de France, Saint-Denis",
+      "capacity": 81338,
+      "goals": "Éder 109'",
+      "fact": "Portugal won their first major trophy — without winning a single match in the group stage.",
+      "clues": [
+        "The winning team's biggest star went off injured before the half-hour mark.",
+        "The match was decided in extra time.",
+        "The winning goal was scored by a substitute, from outside the box.",
+        "The host nation lost the final on home soil.",
+        "It was the European Championship final.",
+        "It was played in Saint-Denis, just outside Paris."
+      ],
+      "cluesEs": [
+        "La gran estrella del equipo ganador se retiró lesionada antes de la media hora.",
+        "El partido se decidió en la prórroga.",
+        "El gol de la victoria lo marcó un suplente, desde fuera del área.",
+        "La selección anfitriona perdió la final en su propio país.",
+        "Fue la final de la Eurocopa.",
+        "Se jugó en Saint-Denis, a las afueras de París."
+      ],
+      "factEs": "Portugal ganó su primer gran título — sin ganar ni un solo partido en la fase de grupos."
+    },
+    {
+      "id": "lisbon-2014",
+      "home": "Real Madrid",
+      "away": "Atlético Madrid",
+      "comp": "UEFA Champions League",
+      "year": "2014",
+      "score": "4–1 (after extra time)",
+      "venue": "Estádio da Luz, Lisbon",
+      "capacity": 64642,
+      "goals": "Ramos 90+3', Bale 110', Marcelo 118', Ronaldo 120' (pen) — Godín 36'",
+      "fact": "'La Décima' — the tenth European Cup Real Madrid had been chasing for 12 years.",
+      "clues": [
+        "A centre-back equalised with a header in the 93rd minute.",
+        "The match went to extra time.",
+        "It was a derby — in a European final.",
+        "Gareth Bale scored the goal that put his team ahead.",
+        "The winners lifted their tenth European Cup.",
+        "It was played in Lisbon."
+      ],
+      "cluesEs": [
+        "Un central empató de cabeza en el minuto 93.",
+        "El partido se fue a la prórroga.",
+        "Fue un derbi — en una final europea.",
+        "Gareth Bale marcó el gol que puso por delante a su equipo.",
+        "Los ganadores levantaron su décima Copa de Europa.",
+        "Se jugó en Lisboa."
+      ],
+      "factEs": "«La Décima» — la décima Copa de Europa que el Real Madrid perseguía desde hacía 12 años."
+    },
+    {
+      "id": "manita-2010",
+      "home": "Barcelona",
+      "away": "Real Madrid",
+      "comp": "La Liga",
+      "year": "2010",
+      "score": "5–0",
+      "venue": "Camp Nou, Barcelona",
+      "capacity": 99354,
+      "goals": "Xavi 10', Pedro 18', Villa 55', 58', Jeffrén 90+1'",
+      "fact": "The 'Manita' — José Mourinho's heaviest defeat as a manager, in his first Clásico.",
+      "clues": [
+        "Every goal in the match was scored by a Spanish player.",
+        "The losing manager suffered the heaviest defeat of his career.",
+        "One team scored five goals without reply.",
+        "It was a league match between Spain's two biggest rivals.",
+        "The winners were coached by Pep Guardiola.",
+        "It was played at Camp Nou."
+      ],
+      "cluesEs": [
+        "Todos los goles del partido los marcaron jugadores españoles.",
+        "El entrenador perdedor sufrió la derrota más abultada de su carrera.",
+        "Un equipo marcó cinco goles sin recibir ninguno.",
+        "Fue un partido de liga entre los dos grandes rivales de España.",
+        "El entrenador de los ganadores era Pep Guardiola.",
+        "Se jugó en el Camp Nou."
+      ],
+      "factEs": "La «Manita» — la derrota más abultada de José Mourinho como entrenador, en su primer Clásico."
+    },
+    {
+      "id": "maracana-2014",
+      "home": "Germany",
+      "away": "Argentina",
+      "comp": "FIFA World Cup",
+      "year": "2014",
+      "score": "1–0 (after extra time)",
+      "venue": "Maracanã, Rio de Janeiro",
+      "capacity": 74738,
+      "goals": "Götze 113'",
+      "fact": "Germany became the first European team to win a World Cup in the Americas.",
+      "clues": [
+        "It was still 0–0 after 90 minutes.",
+        "The only goal was scored by a substitute in extra time.",
+        "The winners had won their semi-final 7–1.",
+        "Lionel Messi played the whole match but didn't score.",
+        "It was the World Cup final.",
+        "It was played at the Maracanã."
+      ],
+      "cluesEs": [
+        "Seguía 0–0 tras los 90 minutos.",
+        "El único gol lo marcó un suplente en la prórroga.",
+        "Los ganadores habían ganado su semifinal por 7–1.",
+        "Lionel Messi jugó todo el partido pero no marcó.",
+        "Fue la final del Mundial.",
+        "Se jugó en el Maracaná."
+      ],
+      "factEs": "Alemania se convirtió en la primera selección europea en ganar un Mundial en América."
+    },
+    {
+      "id": "sansiro-2016",
+      "home": "Real Madrid",
+      "away": "Atlético Madrid",
+      "comp": "UEFA Champions League",
+      "year": "2016",
+      "score": "1–1 (Real Madrid won 5–3 on penalties)",
+      "venue": "San Siro, Milan",
+      "capacity": 75923,
+      "goals": "Ramos 15' — Carrasco 79'",
+      "fact": "'La Undécima' — Real Madrid's eleventh European Cup, against their city rivals again.",
+      "clues": [
+        "It finished 1–1 and was decided by a penalty shootout.",
+        "A penalty was missed in normal time — it crashed off the crossbar.",
+        "The equaliser was scored by a substitute.",
+        "It was a city derby in a European final — the same two clubs as two years before.",
+        "It was the Champions League final.",
+        "It was played at San Siro in Milan."
+      ],
+      "cluesEs": [
+        "Terminó 1–1 y se decidió en la tanda de penaltis.",
+        "Se falló un penalti en el tiempo reglamentario — se estrelló en el larguero.",
+        "El gol del empate lo marcó un suplente.",
+        "Fue un derbi de la misma ciudad en una final europea — los mismos dos clubes que dos años antes.",
+        "Fue la final de la Champions League.",
+        "Se jugó en San Siro, en Milán."
+      ],
+      "factEs": "«La Undécima» — la undécima Copa de Europa del Real Madrid, otra vez contra su rival de la misma ciudad."
+    },
+    {
+      "id": "anfield-2019",
+      "home": "Liverpool",
+      "away": "Barcelona",
+      "comp": "UEFA Champions League",
+      "year": "2019",
+      "score": "4–0",
+      "venue": "Anfield, Liverpool",
+      "capacity": 54074,
+      "goals": "Origi 7', 79', Wijnaldum 54', 56'",
+      "fact": "Liverpool overturned a 3–0 first-leg deficit without Salah or Firmino — 'corner taken quickly… Origi!'",
+      "clues": [
+        "The home team had lost the first leg 3–0.",
+        "The home team was missing two of its biggest stars through injury.",
+        "A substitute scored twice in two minutes just after half-time.",
+        "The winner came from a quickly taken corner in the 79th minute.",
+        "It was a Champions League semi-final.",
+        "It was played at Anfield."
+      ],
+      "cluesEs": [
+        "El equipo local había perdido la ida por 3–0.",
+        "Al equipo local le faltaban dos de sus grandes estrellas por lesión.",
+        "Un suplente marcó dos goles en dos minutos justo después del descanso.",
+        "El gol de la victoria llegó tras un saque de esquina sacado rápido en el minuto 79.",
+        "Fue una semifinal de la Champions League.",
+        "Se jugó en Anfield."
+      ],
+      "factEs": "El Liverpool remontó un 3–0 de la ida sin Salah ni Firmino — «¡córner sacado rápido… Origi!»"
+    },
+    {
+      "id": "oldtrafford-2011",
+      "home": "Manchester United",
+      "away": "Arsenal",
+      "comp": "Premier League",
+      "year": "2011",
+      "score": "8–2",
+      "venue": "Old Trafford, Manchester",
+      "capacity": 75957,
+      "goals": "Welbeck, Young (2), Rooney (3), Nani, Park — Walcott, Van Persie",
+      "fact": "Arsenal's heaviest defeat since 1896 — and Wayne Rooney's hat-trick took him to 150 United goals.",
+      "clues": [
+        "Ten goals were scored in total.",
+        "A penalty was saved in the first half.",
+        "One player scored a hat-trick.",
+        "The away team finished the match with ten men.",
+        "It was a Premier League match between two of England's biggest clubs.",
+        "It was played at Old Trafford."
+      ],
+      "cluesEs": [
+        "Se marcaron diez goles en total.",
+        "Se detuvo un penalti en la primera parte.",
+        "Un jugador marcó un triplete.",
+        "El equipo visitante terminó el partido con diez jugadores.",
+        "Fue un partido de la Premier League entre dos de los grandes clubes de Inglaterra.",
+        "Se jugó en Old Trafford."
+      ],
+      "factEs": "La derrota más abultada del Arsenal desde 1896 — y el triplete de Wayne Rooney le llevó a los 150 goles con el United."
+    },
+    {
+      "id": "kyiv-2012",
+      "home": "Spain",
+      "away": "Italy",
+      "comp": "UEFA Euro",
+      "year": "2012",
+      "score": "4–0",
+      "venue": "Olimpiyskiy Stadium, Kyiv",
+      "capacity": 70050,
+      "goals": "Silva 14', Alba 41', Torres 84', Mata 88'",
+      "fact": "Spain became the first team ever to win three major tournaments in a row: Euro 2008, World Cup 2010, Euro 2012.",
+      "clues": [
+        "The winners were the defending champions.",
+        "Two of the goals were scored by substitutes in the last ten minutes.",
+        "The losers finished with ten men — they had used all their substitutions when a player got injured.",
+        "The winners became the first team to win three major tournaments in a row.",
+        "It was the European Championship final.",
+        "It was played in Kyiv."
+      ],
+      "cluesEs": [
+        "Los ganadores eran los vigentes campeones.",
+        "Dos de los goles los marcaron suplentes en los últimos diez minutos.",
+        "Los perdedores terminaron con diez — habían agotado los cambios cuando se lesionó un jugador.",
+        "Los ganadores se convirtieron en la primera selección en ganar tres grandes torneos seguidos.",
+        "Fue la final de la Eurocopa.",
+        "Se jugó en Kiev."
+      ],
+      "factEs": "España se convirtió en la primera selección en ganar tres grandes torneos seguidos: Eurocopa 2008, Mundial 2010 y Eurocopa 2012."
+    },
+    {
+      "id": "munich-2012",
+      "home": "Bayern Munich",
+      "away": "Chelsea",
+      "comp": "UEFA Champions League",
+      "year": "2012",
+      "score": "1–1 (Chelsea won 4–3 on penalties)",
+      "venue": "Allianz Arena, Munich",
+      "capacity": 69901,
+      "goals": "Müller 83' — Drogba 88'",
+      "fact": "Chelsea won the Champions League in Bayern's own stadium — Didier Drogba scored the equaliser and the winning penalty.",
+      "clues": [
+        "The final was played in one of the finalists' own stadium.",
+        "The equaliser was a header in the 88th minute.",
+        "A penalty was saved in extra time.",
+        "The player who equalised also scored the winning penalty in the shootout.",
+        "It was the Champions League final.",
+        "It was played in Munich."
+      ],
+      "cluesEs": [
+        "La final se jugó en el estadio de uno de los finalistas.",
+        "El gol del empate fue un cabezazo en el minuto 88.",
+        "Se detuvo un penalti en la prórroga.",
+        "El jugador que empató también marcó el penalti decisivo de la tanda.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Múnich."
+      ],
+      "factEs": "El Chelsea ganó la Champions League en el estadio del Bayern — Didier Drogba marcó el empate y el penalti decisivo."
+    },
+    {
+      "id": "salvador-2014",
+      "home": "Spain",
+      "away": "Netherlands",
+      "comp": "FIFA World Cup",
+      "year": "2014",
+      "score": "1–5",
+      "venue": "Arena Fonte Nova, Salvador",
+      "capacity": 51708,
+      "goals": "Alonso 27' (pen) — Van Persie 44', 72', Robben 53', 80', De Vrij 64'",
+      "fact": "The defending champions were humiliated — and Robin van Persie's diving header became an iconic World Cup image.",
+      "clues": [
+        "The defending world champions conceded five goals.",
+        "A striker scored with a famous diving header.",
+        "It was a rematch of the previous World Cup final.",
+        "Two players scored twice for the winning team.",
+        "It was a group-stage match at the World Cup.",
+        "It was played in Salvador, Brazil."
+      ],
+      "cluesEs": [
+        "Los vigentes campeones del mundo encajaron cinco goles.",
+        "Un delantero marcó con un famoso cabezazo en plancha.",
+        "Fue la reedición de la final del Mundial anterior.",
+        "Dos jugadores marcaron dos goles cada uno para el equipo ganador.",
+        "Fue un partido de la fase de grupos del Mundial.",
+        "Se jugó en Salvador, Brasil."
+      ],
+      "factEs": "Los vigentes campeones fueron humillados — y el cabezazo en plancha de Robin van Persie se convirtió en una imagen icónica de los Mundiales."
+    },
+    {
+      "id": "stamford-2016",
+      "home": "Chelsea",
+      "away": "Tottenham Hotspur",
+      "comp": "Premier League",
+      "year": "2016",
+      "score": "2–2",
+      "venue": "Stamford Bridge, London",
+      "capacity": 41663,
+      "goals": "Cahill 58', Hazard 83' — Kane 35', Son 44'",
+      "fact": "The 'Battle of the Bridge' — this draw handed the Premier League title to 5000–1 outsiders Leicester City.",
+      "clues": [
+        "This match decided the league title — but neither team playing in it won the league.",
+        "The home team came back from 2–0 down.",
+        "One team picked up nine yellow cards, a Premier League record.",
+        "The equaliser was scored by Eden Hazard.",
+        "The draw handed the league title to Leicester City.",
+        "It was played at Stamford Bridge."
+      ],
+      "cluesEs": [
+        "Este partido decidió el título de liga — pero ninguno de los dos equipos que lo jugaban ganó la liga.",
+        "El equipo local remontó un 2–0 en contra.",
+        "Un equipo vio nueve tarjetas amarillas, un récord de la Premier League.",
+        "El gol del empate lo marcó Eden Hazard.",
+        "El empate le dio el título de liga al Leicester City.",
+        "Se jugó en Stamford Bridge."
+      ],
+      "factEs": "La «Batalla del Bridge» — este empate le dio la Premier League al Leicester City, que cotizaba 5000 a 1."
+    },
+    {
+      "id": "moscow-2018",
+      "home": "France",
+      "away": "Croatia",
+      "comp": "FIFA World Cup",
+      "year": "2018",
+      "score": "4–2",
+      "venue": "Luzhniki Stadium, Moscow",
+      "capacity": 78011,
+      "goals": "Mandžukić (og) 18', Griezmann 38' (pen), Pogba 59', Mbappé 65' — Perišić 28', Mandžukić 69'",
+      "fact": "The highest-scoring World Cup final since 1966 — Kylian Mbappé was the first teenager to score in one since Pelé.",
+      "clues": [
+        "The first goal of the match was an own goal.",
+        "A penalty was awarded after a VAR review.",
+        "The losing team's striker scored at both ends.",
+        "A teenager scored — the first to do so in this fixture since Pelé.",
+        "It was the World Cup final.",
+        "It was played in Moscow."
+      ],
+      "cluesEs": [
+        "El primer gol del partido fue en propia puerta.",
+        "Se pitó un penalti tras la revisión del VAR.",
+        "El delantero del equipo perdedor marcó en las dos porterías.",
+        "Marcó un adolescente — el primero en hacerlo en esta final desde Pelé.",
+        "Fue la final del Mundial.",
+        "Se jugó en Moscú."
+      ],
+      "factEs": "La final del Mundial con más goles desde 1966 — Kylian Mbappé fue el primer adolescente en marcar en una desde Pelé."
+    },
+    {
+      "id": "kyiv-2018",
+      "home": "Real Madrid",
+      "away": "Liverpool",
+      "comp": "UEFA Champions League",
+      "year": "2018",
+      "score": "3–1",
+      "venue": "NSC Olimpiyskiy, Kyiv",
+      "capacity": 70050,
+      "goals": "Benzema 51', Bale 64', 83' — Mané 55'",
+      "fact": "Gareth Bale's overhead kick, Loris Karius's two errors and Mohamed Salah's early injury — a final of pure drama.",
+      "clues": [
+        "One team's star player went off injured in the first half, in tears.",
+        "The goalkeeper made two huge errors that led to goals.",
+        "A substitute scored an overhead kick two minutes after coming on.",
+        "Both teams scored.",
+        "It was the Champions League final.",
+        "It was played in Kyiv."
+      ],
+      "cluesEs": [
+        "La estrella de uno de los equipos se retiró lesionada en la primera parte, entre lágrimas.",
+        "El portero cometió dos errores enormes que acabaron en gol.",
+        "Un suplente marcó de chilena dos minutos después de entrar.",
+        "Marcaron los dos equipos.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Kiev."
+      ],
+      "factEs": "La chilena de Gareth Bale, los dos errores de Loris Karius y la lesión temprana de Mohamed Salah — una final de puro drama."
+    },
+    {
+      "id": "rome-2009",
+      "home": "Barcelona",
+      "away": "Manchester United",
+      "comp": "UEFA Champions League",
+      "year": "2009",
+      "score": "2–0",
+      "venue": "Stadio Olimpico, Rome",
+      "capacity": 68530,
+      "goals": "Eto'o 10', Messi 70'",
+      "fact": "Pep Guardiola's Barcelona completed the treble in his first season — the first Spanish club ever to do it.",
+      "clues": [
+        "The first goal came inside ten minutes.",
+        "Lionel Messi scored with a header.",
+        "The winners completed a treble that season.",
+        "The winning coach was in his first season as a top-flight manager.",
+        "It was the Champions League final.",
+        "It was played in Rome."
+      ],
+      "cluesEs": [
+        "El primer gol llegó antes de los diez minutos.",
+        "Lionel Messi marcó de cabeza.",
+        "Los ganadores completaron un triplete esa temporada.",
+        "El entrenador ganador estaba en su primera temporada como entrenador en la élite.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Roma."
+      ],
+      "factEs": "El Barcelona de Pep Guardiola completó el triplete en su primera temporada — el primer club español en lograrlo."
+    },
+    {
+      "id": "athens-2007",
+      "home": "AC Milan",
+      "away": "Liverpool",
+      "comp": "UEFA Champions League",
+      "year": "2007",
+      "score": "2–1",
+      "venue": "Olympic Stadium, Athens",
+      "capacity": 69186,
+      "goals": "Inzaghi 45', 82' — Kuyt 89'",
+      "fact": "Milan's revenge for Istanbul 2005 — Filippo Inzaghi scored both goals in Athens.",
+      "clues": [
+        "It was a rematch of a famous final from two years earlier.",
+        "The first goal deflected in off the scorer from a free-kick.",
+        "The losers pulled a goal back in the 89th minute — too late.",
+        "Filippo Inzaghi scored both of the winner's goals.",
+        "It was the Champions League final.",
+        "It was played in Athens."
+      ],
+      "cluesEs": [
+        "Fue la reedición de una final famosa de dos años antes.",
+        "El primer gol entró tras desviarse en el goleador en un lanzamiento de falta.",
+        "Los perdedores recortaron distancias en el minuto 89 — demasiado tarde.",
+        "Filippo Inzaghi marcó los dos goles del equipo ganador.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Atenas."
+      ],
+      "factEs": "La revancha del Milan por Estambul 2005 — Filippo Inzaghi marcó los dos goles en Atenas."
+    },
+    {
+      "id": "maracanazo-1950",
+      "home": "Brazil",
+      "away": "Uruguay",
+      "comp": "FIFA World Cup",
+      "year": "1950",
+      "score": "1–2",
+      "venue": "Maracanã, Rio de Janeiro",
+      "capacity": 199854,
+      "goals": "Friaça 47' — Schiaffino 66', Ghiggia 79'",
+      "fact": "The 'Maracanazo' — nearly 200,000 fans watched Brazil lose the World Cup on home soil in stunned silence.",
+      "clues": [
+        "The home team only needed a draw to become world champions.",
+        "Almost 200,000 people were in the stadium.",
+        "The visitors scored the winner with eleven minutes to play.",
+        "The silence at full-time was so famous that the match got its own name.",
+        "This match decided the World Cup.",
+        "It was played at the Maracanã."
+      ],
+      "cluesEs": [
+        "Al equipo local le bastaba un empate para ser campeón del mundo.",
+        "Había casi 200.000 personas en el estadio.",
+        "Los visitantes marcaron el gol de la victoria a once minutos del final.",
+        "El silencio al final fue tan famoso que el partido recibió su propio nombre.",
+        "Este partido decidió el Mundial.",
+        "Se jugó en el Maracaná."
+      ],
+      "factEs": "El «Maracanazo» — casi 200.000 aficionados vieron a Brasil perder el Mundial en casa en un silencio sepulcral."
+    },
+    {
+      "id": "wembley-1966",
+      "home": "England",
+      "away": "Germany",
+      "comp": "FIFA World Cup",
+      "year": "1966",
+      "score": "4–2 (after extra time)",
+      "venue": "Wembley Stadium, London",
+      "capacity": 100000,
+      "goals": "Hurst 18', 101', 120', Peters 78' — Haller 12', Weber 89'",
+      "fact": "Geoff Hurst's hat-trick and the 'ghost goal' — England's only World Cup, won at home.",
+      "clues": [
+        "A last-minute equaliser made it 2–2 and forced extra time.",
+        "One of the goals is still argued about today — did it cross the line?",
+        "A striker completed his hat-trick in the last minute of extra time.",
+        "The home team won its only World Cup.",
+        "It was the World Cup final.",
+        "It was played at Wembley."
+      ],
+      "cluesEs": [
+        "Un gol del empate en el último minuto puso el 2–2 y forzó la prórroga.",
+        "Uno de los goles se sigue discutiendo hoy — ¿cruzó la línea?",
+        "Un delantero completó su triplete en el último minuto de la prórroga.",
+        "La selección local ganó su único Mundial.",
+        "Fue la final del Mundial.",
+        "Se jugó en Wembley."
+      ],
+      "factEs": "El triplete de Geoff Hurst y el «gol fantasma» — el único Mundial de Inglaterra, ganado en casa."
+    },
+    {
+      "id": "campnou-2012",
+      "home": "Barcelona",
+      "away": "Chelsea",
+      "comp": "UEFA Champions League",
+      "year": "2012",
+      "score": "2–2",
+      "venue": "Camp Nou, Barcelona",
+      "capacity": 99354,
+      "goals": "Busquets 35', Iniesta 43' — Ramires 45+1', Torres 90+1'",
+      "fact": "Ten-man Chelsea held out at Camp Nou, and Fernando Torres ran half the pitch to finish the job in stoppage time.",
+      "clues": [
+        "The away team's captain was sent off in the first half.",
+        "Lionel Messi missed a penalty, hitting the crossbar.",
+        "The away team played nearly an hour with ten men — and still went through.",
+        "The decisive goal was scored on the counter-attack in stoppage time by a Spanish striker.",
+        "It was a Champions League semi-final.",
+        "It was played at Camp Nou."
+      ],
+      "cluesEs": [
+        "El capitán del equipo visitante fue expulsado en la primera parte.",
+        "Lionel Messi falló un penalti, que se estrelló en el larguero.",
+        "El equipo visitante jugó casi una hora con diez — y aun así pasó la eliminatoria.",
+        "El gol decisivo lo marcó un delantero español al contraataque en el tiempo añadido.",
+        "Fue una semifinal de la Champions League.",
+        "Se jugó en el Camp Nou."
+      ],
+      "factEs": "El Chelsea, con diez, aguantó en el Camp Nou, y Fernando Torres recorrió medio campo para rematar la faena en el tiempo añadido."
+    },
+    {
+      "id": "wembley-2013",
+      "home": "Borussia Dortmund",
+      "away": "Bayern Munich",
+      "comp": "UEFA Champions League",
+      "year": "2013",
+      "score": "1–2",
+      "venue": "Wembley Stadium, London",
+      "capacity": 90000,
+      "goals": "Gündoğan 68' (pen) — Mandžukić 60', Robben 89'",
+      "fact": "The first all-German Champions League final — Arjen Robben's 89th-minute winner buried his final demons.",
+      "clues": [
+        "Both teams came from the same country — a first for this final.",
+        "The equaliser was a penalty.",
+        "The winning goal was scored in the 89th minute.",
+        "Arjen Robben scored the winner.",
+        "It was the Champions League final.",
+        "It was played at Wembley."
+      ],
+      "cluesEs": [
+        "Los dos equipos eran del mismo país — una primicia en esta final.",
+        "El gol del empate fue de penalti.",
+        "El gol de la victoria se marcó en el minuto 89.",
+        "Arjen Robben marcó el gol de la victoria.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Wembley."
+      ],
+      "factEs": "La primera final de la Champions League entre dos equipos alemanes — el gol de Arjen Robben en el 89 enterró sus fantasmas de las finales."
+    },
+    {
+      "id": "gelsenkirchen-2004",
+      "home": "Porto",
+      "away": "Monaco",
+      "comp": "UEFA Champions League",
+      "year": "2004",
+      "score": "3–0",
+      "venue": "Arena AufSchalke, Gelsenkirchen",
+      "capacity": 53804,
+      "goals": "Carlos Alberto 39', Deco 71', Alenichev 75'",
+      "fact": "José Mourinho's Porto — the last real underdogs to win the Champions League. He left for Chelsea days later.",
+      "clues": [
+        "Neither team had been expected to reach the final.",
+        "The winning manager moved to the Premier League that same summer.",
+        "The final score was 3–0.",
+        "Deco scored one of the goals.",
+        "It was the Champions League final.",
+        "It was played in Gelsenkirchen, Germany."
+      ],
+      "cluesEs": [
+        "Nadie esperaba que ninguno de los dos equipos llegara a la final.",
+        "El entrenador ganador se marchó a la Premier League ese mismo verano.",
+        "El resultado final fue 3–0.",
+        "Deco marcó uno de los goles.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Gelsenkirchen, Alemania."
+      ],
+      "factEs": "El Oporto de José Mourinho — el último tapado en ganar la Champions League. Días después se marchó al Chelsea."
+    },
+    {
+      "id": "vienna-1995",
+      "home": "Ajax",
+      "away": "AC Milan",
+      "comp": "UEFA Champions League",
+      "year": "1995",
+      "score": "1–0",
+      "venue": "Ernst-Happel-Stadion, Vienna",
+      "capacity": 50865,
+      "goals": "Kluivert 85'",
+      "fact": "Louis van Gaal's brilliant young Ajax beat the holders — 18-year-old Patrick Kluivert scored the winner.",
+      "clues": [
+        "The only goal was scored by an 18-year-old substitute.",
+        "The winners were a famously young team.",
+        "The losers were the defending champions.",
+        "Patrick Kluivert scored the only goal.",
+        "It was the Champions League final.",
+        "It was played in Vienna."
+      ],
+      "cluesEs": [
+        "El único gol lo marcó un suplente de 18 años.",
+        "Los ganadores eran un equipo famosamente joven.",
+        "Los perdedores eran los vigentes campeones.",
+        "Patrick Kluivert marcó el único gol.",
+        "Fue la final de la Champions League.",
+        "Se jugó en Viena."
+      ],
+      "factEs": "El brillante y joven Ajax de Louis van Gaal venció al vigente campeón — Patrick Kluivert, de 18 años, marcó el gol de la victoria."
+    },
+    {
+      "id": "amsterdam-2019",
+      "home": "Ajax",
+      "away": "Tottenham Hotspur",
+      "comp": "UEFA Champions League",
+      "year": "2019",
+      "score": "2–3",
+      "venue": "Johan Cruyff Arena, Amsterdam",
+      "capacity": 54990,
+      "goals": "De Ligt 5', Ziyech 35' — Lucas Moura 55', 59', 90+6'",
+      "fact": "Lucas Moura's hat-trick, completed in the 96th minute, took Spurs to their first Champions League final.",
+      "clues": [
+        "At half-time, the away team trailed 3–0 on aggregate.",
+        "One player scored a second-half hat-trick.",
+        "The winning goal came in the 96th minute.",
+        "The hat-trick hero was a Brazilian winger.",
+        "It was a Champions League semi-final.",
+        "It was played in Amsterdam."
+      ],
+      "cluesEs": [
+        "Al descanso, el equipo visitante perdía 3–0 en el global de la eliminatoria.",
+        "Un jugador marcó un triplete en la segunda parte.",
+        "El gol de la victoria llegó en el minuto 96.",
+        "El héroe del triplete fue un extremo brasileño.",
+        "Fue una semifinal de la Champions League.",
+        "Se jugó en Ámsterdam."
+      ],
+      "factEs": "El triplete de Lucas Moura, completado en el minuto 96, llevó a los Spurs a su primera final de la Champions League."
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Match — one famous football match a day</title>
+<meta name="description" content="Guess the famous football match from up to 6 clues. A new match every day.">
+<style>
+  :root{--bg:#0b1526;--card:#12233f;--line:#24466e;--txt:#eaf2ff;--mut:#9db8d9;--acc:#37d67a;--bad:#ff6b6b;--gold:#ffd23f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt)}
+  .wrap{max-width:640px;margin:0 auto;padding:18px 14px 48px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  h1{font-size:26px;margin:4px 0 2px}
+  .tag{color:var(--mut);font-size:14px;margin:0 0 14px}
+  .lang button,.tab{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+  .lang button.on{border-color:var(--acc);color:var(--acc)}
+  .tabs{display:flex;gap:8px;margin:10px 0 16px}
+  .tab.on{border-color:var(--acc);color:var(--acc)}
+  .tab .lock{color:var(--gold);font-size:11px;margin-left:6px;text-transform:uppercase}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .stadium{height:26px;background:#0a1a10;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,#1f9d55,var(--acc));transition:width .6s}
+  .small{color:var(--mut);font-size:13px}
+  .clue{padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0e1e38}
+  .clue.locked{opacity:.45}
+  .clue b{color:var(--gold);margin-right:6px}
+  label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+  select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0e1e38;color:var(--txt);font-size:15px}
+  select.ok{border-color:var(--acc)} select.bad{border-color:var(--bad)}
+  button.primary{width:100%;background:var(--acc);color:#06280f;border:none;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+  button.ghost{width:100%;background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px;cursor:pointer;margin-top:10px}
+  button:disabled{opacity:.5;cursor:default}
+  .msg{margin-top:12px;font-size:14px;min-height:20px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#0e1e38;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:20px}
+  .modal{position:fixed;inset:0;background:rgba(3,8,18,.8);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
+  .modal.open{display:flex}
+  .modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto}
+  .bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+  .bar .track{flex:1;height:12px;background:#0e1e38;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .bar .in{height:100%;background:var(--acc)}
+  .hidden{display:none}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🏟️ Guess the Match</h1>
+      <p class="tag" id="tagline"></p>
+    </div>
+    <div class="lang">
+      <button id="langEn" type="button">EN</button>
+      <button id="langEs" type="button">ES</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab on" id="tabToday" type="button"></button>
+    <button class="tab" id="tabPractice" type="button"></button>
+  </div>
+
+  <div id="practiceCard" class="card hidden">
+    <h3 id="practiceTitle" style="margin-top:0"></h3>
+    <p id="practiceBody" class="small"></p>
+    <button class="primary" id="goPremium" type="button" disabled></button>
+    <button class="ghost" id="backToday" type="button"></button>
+  </div>
+
+  <div id="gameArea">
+    <div class="card">
+      <div class="stadium"><div class="fill" id="stadiumFill" style="width:0%"></div></div>
+      <p class="small" id="stadiumLine"></p>
+      <p class="small"><span id="attemptsLabel"></span> <b id="attemptsLeft"></b> · <span id="maxAtt"></span></p>
+      <div id="clues"></div>
+      <button class="ghost" id="revealBtn" type="button"></button>
+    </div>
+
+    <div class="card" id="answerCard">
+      <h3 id="yourAnswer" style="margin-top:0"></h3>
+      <p class="small" id="answerHelp"></p>
+      <div class="grid">
+        <div><label id="lblA"></label><select id="selA"></select></div>
+        <div><label id="lblB"></label><select id="selB"></select></div>
+        <div><label id="lblC"></label><select id="selC"></select></div>
+        <div><label id="lblY"></label><select id="selY"></select></div>
+      </div>
+      <button class="primary" id="guessBtn" type="button"></button>
+      <p class="msg" id="msg"></p>
+    </div>
+
+    <div class="card hidden" id="resultCard">
+      <h3 id="resultTitle" style="margin-top:0"></h3>
+      <p id="resultBody"></p>
+      <div id="revealInfo"></div>
+      <div id="community"></div>
+      <button class="primary" id="shareBtn" type="button"></button>
+      <button class="ghost" id="replayBtn" type="button"></button>
+      <p class="small" id="replayNote"></p>
+    </div>
+
+    <div class="card">
+      <h3 id="howTitle" style="margin-top:0"></h3>
+      <p class="small" id="howBody"></p>
+      <button class="ghost" id="statsBtn" type="button"></button>
+    </div>
+    <p class="small" id="footerLine" style="text-align:center"></p>
+  </div>
+</div>
+
+<div class="modal" id="statsModal">
+  <div class="box">
+    <h3 id="statsTitle" style="margin-top:0"></h3>
+    <div class="grid" id="statsGrid"></div>
+    <h4 id="cluesToWin"></h4>
+    <div id="statsDist"></div>
+    <p class="small" id="statsFooter"></p>
+    <button class="primary" id="statsClose" type="button">OK</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ---------- Identidad del jugador (por navegador, como en el Space) ----------
+let playerId = localStorage.getItem("gtm-player");
+if (!playerId) {
+  playerId = (crypto.randomUUID ? crypto.randomUUID() : "p" + Date.now() + Math.random().toString(36).slice(2));
+  localStorage.setItem("gtm-player", playerId);
+}
+let lang = localStorage.getItem("gtm-lang") === "es" ? "es" : "en";
+let mode = "today"; // today | replay
+let game = null;
+
+const TEAM_ES = {"AC Milan":"AC Milán","Atlético Madrid":"Atlético de Madrid","Barcelona":"FC Barcelona","Bayern Munich":"Bayern Múnich","Brazil":"Brasil","Croatia":"Croacia","England":"Inglaterra","France":"Francia","Germany":"Alemania","Inter":"Inter de Milán","Italy":"Italia","Monaco":"Mónaco","Napoli":"Nápoles","Netherlands":"Países Bajos","Porto":"Oporto","Spain":"España"};
+const COMP_ES = {"FIFA World Cup":"Mundial","La Liga":"LaLiga","UEFA Champions League":"Champions League","UEFA Euro":"Eurocopa","UEFA Europa League":"Liga Europa"};
+function localName(field, canonical) {
+  if (lang !== "es" || !canonical) return canonical;
+  if (field === "comp") return COMP_ES[canonical] || canonical;
+  return TEAM_ES[canonical] || canonical;
+}
+
+const T = {
+  en: {
+    tagline: "One famous football match a day. Six clues, revealed one by one. How few do you need?",
+    matchOfTheDay: "Match of the Day", practice: "Practice", premium: "Premium",
+    practiceTitle: "Practice is Premium",
+    practiceBody: "The full bank of 30 classic matches, playable whenever you like, unlocks with Premium. Match of the Day stays free, every day.",
+    goPremium: "Go Premium — coming soon", backToToday: "Back to today's match",
+    howItWorksTitle: "How it works",
+    howItWorksBody: "You start with one clue and six attempts. Revealing another clue — or making a guess, even a partial one with just a single team filled in — brings the next one out. Your score is the crowd: every match was played in a real stadium, and solving it fills that stadium. Solve it on the first clue for a 100% sell-out; every extra clue empties more of the stands — 85%, 70%, 55%, 40%, down to 25% on the last clue — and the maximum attendance is on show from the start, so the size of the ground is a hint in itself. You only solve the match when all four parts are filled in and right.",
+    footerLine: "Guess the Match — one match a day, free forever.",
+    attempts: "Attempts left:", maxAttendance: (n) => "Maximum attendance: " + n,
+    clueLocked: (n) => "Clue " + n + " — locked",
+    revealNextClue: "Reveal next clue", crowdDropsTo: (n) => "(crowd drops to " + n + ")",
+    solveNow: (fans, pct) => "Solve it now and " + fans + " fans see it — a " + pct + "% full ground.",
+    fansWereIn: (fans, pct) => fans + " fans were in — the ground finished " + pct + "% full.",
+    groundEmpty: "The ground stayed empty — no crowd for this one.",
+    yourAnswer: "Your answer",
+    answerHelp: "Fill in as much as you want — even just one team. The two teams work in either order, and after each guess the boxes you filled turn green where you've got that part right.",
+    guessBtn: "Guess!", teamA: "Team A", teamB: "Team B", comp: "Competition", year: "Year",
+    pick: "— pick —",
+    fillAtLeastOne: "Fill in at least one box to guess — even just one team is enough.",
+    goodHunch: "Good hunch — what you filled in is right, but you need all four parts to solve it.",
+    partlyRight: "Partly right — green is right, red is wrong.",
+    notThat: "Not that match — the green boxes are the parts you've got right.",
+    youGotIt: (fans, pct, n) => "You got it! " + fans + " fans — " + pct + "% full, solved in " + n + (n === 1 ? " clue." : " clues."),
+    outOfAttempts: "Out of attempts! It was this one…",
+    itWas: "It was this one…", goals: "Goals", venue: "Venue", whyFamous: "Why it's famous",
+    comeBackWon: "Come back tomorrow for a new match — and to keep your streak alive.",
+    comeBackLost: "Unlucky. A new match lands tomorrow — your streak stats are saved either way.",
+    copyResult: "Copy result", replayBtn: "Replay today's match",
+    replayNote: "Just for practice — replaying won't change today's official result or your statistics.",
+    statistics: "Statistics", played: "Played", wins: "Wins", winPct: "Win %", streak: "Streak",
+    maxStreak: "Max streak", totalFans: "Total fans", cluesToWin: "Clues to win", noWinsYet: "No wins yet — your first sell-out is coming.",
+    communityTitle: "Today's crowd", communitySolved: (n) => "Solved on clue " + n, communityFailed: "Didn't solve it",
+    communityEarly: (n) => n === 1 ? "Only 1 player has finished today's match so far." : "Only " + n + " players have finished today's match so far.",
+    shareWon: (fans, venue, pct, n) => "🏟️ Guess the Match — " + fans + " fans at " + venue + " (" + pct + "% full), solved in " + n + (n === 1 ? " clue" : " clues"),
+    shareLost: "🏟️ Guess the Match — today's match beat me. Can you solve it?",
+    copied: "Copied — paste it anywhere to challenge your friends.",
+    loading: "Loading today's match…", loadError: "Couldn't load today's match.",
+  },
+  es: {
+    tagline: "Un partido de fútbol famoso al día. Seis pistas, una a una. ¿Con cuántas lo aciertas?",
+    matchOfTheDay: "Partido del día", practice: "Práctica", premium: "Premium",
+    practiceTitle: "La práctica es Premium",
+    practiceBody: "El banco completo de 30 partidos clásicos, para jugar cuando quieras, se desbloquea con Premium. El partido del día sigue gratis, cada día.",
+    goPremium: "Hazte Premium — próximamente", backToToday: "Volver al partido de hoy",
+    howItWorksTitle: "Cómo funciona",
+    howItWorksBody: "Empiezas con una pista y seis intentos. Revelar otra pista — o hacer una apuesta, aunque sea parcial con un solo equipo — saca la siguiente. Tu puntuación es el público: cada partido se jugó en un estadio real, y acertarlo llena ese estadio. Acierta con la primera pista y es un lleno del 100%; cada pista extra vacía más las gradas — 85%, 70%, 55%, 40%, hasta el 25% en la última — y la asistencia máxima se ve desde el principio, así que el tamaño del estadio ya es una pista en sí. Solo resuelves el partido cuando las cuatro partes están rellenas y correctas.",
+    footerLine: "Guess the Match — un partido al día, gratis para siempre.",
+    attempts: "Intentos restantes:", maxAttendance: (n) => "Asistencia máxima: " + n,
+    clueLocked: (n) => "Pista " + n + " — bloqueada",
+    revealNextClue: "Revelar la siguiente pista", crowdDropsTo: (n) => "(el público baja a " + n + ")",
+    solveNow: (fans, pct) => "Aciértalo ahora y lo ven " + fans + " aficionados — un " + pct + "% del estadio.",
+    fansWereIn: (fans, pct) => "Entraron " + fans + " aficionados — el estadio terminó al " + pct + "%.",
+    groundEmpty: "El estadio se quedó vacío — esta vez no hubo público.",
+    yourAnswer: "Tu respuesta",
+    answerHelp: "Rellena lo que quieras — aunque sea un solo equipo. Los dos equipos valen en cualquier orden, y tras cada intento las casillas que rellenaste se ponen verdes donde has acertado esa parte.",
+    guessBtn: "¡Adivinar!", teamA: "Equipo A", teamB: "Equipo B", comp: "Competición", year: "Año",
+    pick: "— elige —",
+    fillAtLeastOne: "Rellena al menos una casilla para adivinar — con un solo equipo basta.",
+    goodHunch: "Buena intuición — lo que rellenaste está bien, pero necesitas las cuatro partes para resolverlo.",
+    partlyRight: "En parte bien — verde es correcto, rojo es incorrecto.",
+    notThat: "No es ese partido — las casillas verdes son las partes que tienes bien.",
+    youGotIt: (fans, pct, n) => "¡Lo acertaste! " + fans + " aficionados — " + pct + "% de lleno, resuelto en " + n + (n === 1 ? " pista." : " pistas."),
+    outOfAttempts: "¡Sin intentos! Era este…",
+    itWas: "Era este…", goals: "Goles", venue: "Sede", whyFamous: "Por qué es famoso",
+    comeBackWon: "Vuelve mañana para un nuevo partido — y para mantener viva tu racha.",
+    comeBackLost: "Mala suerte. Mañana llega un partido nuevo — tus estadísticas de racha se guardan igualmente.",
+    copyResult: "Copiar resultado", replayBtn: "Repetir el partido de hoy",
+    replayNote: "Solo como práctica — repetirlo no cambia tu resultado oficial de hoy ni tus estadísticas.",
+    statistics: "Estadísticas", played: "Jugadas", wins: "Victorias", winPct: "% victorias", streak: "Racha",
+    maxStreak: "Racha máx.", totalFans: "Aficionados totales", cluesToWin: "Pistas para ganar", noWinsYet: "Aún sin victorias — tu primer lleno está al caer.",
+    communityTitle: "El público de hoy", communitySolved: (n) => "Resuelto en la pista " + n, communityFailed: "No lo resolvió",
+    communityEarly: (n) => n === 1 ? "Solo 1 jugador ha terminado el partido de hoy por ahora." : "Solo " + n + " jugadores han terminado el partido de hoy por ahora.",
+    shareWon: (fans, venue, pct, n) => "🏟️ Guess the Match — " + fans + " aficionados en " + venue + " (" + pct + "% de lleno), resuelto en " + n + (n === 1 ? " pista" : " pistas"),
+    shareLost: "🏟️ Guess the Match — el partido de hoy me ha ganado. ¿Tú lo aciertas?",
+    copied: "Copiado — pégalo donde quieras y reta a tus amigos.",
+    loading: "Cargando el partido de hoy…", loadError: "No se pudo cargar el partido de hoy.",
+  },
+};
+const t = () => T[lang];
+const fmt = (n) => n.toLocaleString(lang === "es" ? "es-ES" : "en-GB");
+const $ = (id) => document.getElementById(id);
+
+async function api(path, opts) {
+  const sep = path.includes("?") ? "&" : "?";
+  const res = await fetch(path + sep + "playerId=" + encodeURIComponent(playerId) + "&lang=" + lang, opts);
+  if (!res.ok) throw new Error("api " + res.status);
+  return res.json();
+}
+function post(path, body) {
+  return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playerId, lang, ...body }) });
+}
+
+function fillSelect(sel, values, field) {
+  const cur = sel.value;
+  sel.innerHTML = "";
+  const o0 = document.createElement("option");
+  o0.value = ""; o0.textContent = t().pick; sel.appendChild(o0);
+  for (const v of values) {
+    const o = document.createElement("option");
+    o.value = v; o.textContent = localName(field, v); sel.appendChild(o);
+  }
+  if (values.includes(cur)) sel.value = cur;
+}
+
+function render() {
+  const s = t();
+  document.documentElement.lang = lang;
+  $("langEn").classList.toggle("on", lang === "en");
+  $("langEs").classList.toggle("on", lang === "es");
+  $("tagline").textContent = s.tagline;
+  $("tabToday").textContent = s.matchOfTheDay;
+  $("tabPractice").innerHTML = s.practice + '<span class="lock">' + s.premium + "</span>";
+  $("practiceTitle").textContent = s.practiceTitle;
+  $("practiceBody").textContent = s.practiceBody;
+  $("goPremium").textContent = s.goPremium;
+  $("backToday").textContent = s.backToToday;
+  $("howTitle").textContent = s.howItWorksTitle;
+  $("howBody").textContent = s.howItWorksBody;
+  $("footerLine").textContent = s.footerLine;
+  $("statsBtn").textContent = "📊 " + s.statistics;
+  if (!game) return;
+
+  fillSelect($("selA"), game.options.teams, "teamA");
+  fillSelect($("selB"), game.options.teams, "teamB");
+  fillSelect($("selC"), game.options.competitions, "comp");
+  fillSelect($("selY"), game.options.years, "year");
+  $("lblA").textContent = s.teamA; $("lblB").textContent = s.teamB;
+  $("lblC").textContent = s.comp; $("lblY").textContent = s.year;
+  $("yourAnswer").textContent = s.yourAnswer;
+  $("answerHelp").textContent = s.answerHelp;
+  $("guessBtn").textContent = s.guessBtn;
+  $("attemptsLabel").textContent = s.attempts;
+  $("attemptsLeft").textContent = game.attemptsLeft + " / " + game.maxAttempts;
+  $("maxAtt").textContent = s.maxAttendance(fmt(game.capacity));
+
+  const pct = game.won ? game.fillPct : Math.round((game.fansNow / game.capacity) * 100);
+  $("stadiumFill").style.width = pct + "%";
+  $("stadiumLine").textContent = game.finished
+    ? (game.won ? s.fansWereIn(fmt(game.fans), game.fillPct) : s.groundEmpty)
+    : s.solveNow(fmt(game.fansNow), pct);
+
+  const cluesBox = $("clues");
+  cluesBox.innerHTML = "";
+  for (let i = 0; i < game.totalClues; i++) {
+    const d = document.createElement("div");
+    d.className = "clue" + (i < game.revealedClues.length ? "" : " locked");
+    d.innerHTML = "<b>" + (i + 1) + ".</b>" + (i < game.revealedClues.length ? "" : s.clueLocked(i + 1));
+    if (i < game.revealedClues.length) d.appendChild(document.createTextNode(game.revealedClues[i]));
+    cluesBox.appendChild(d);
+  }
+  const rb = $("revealBtn");
+  if (!game.finished && game.cluesShown < game.totalClues) {
+    rb.classList.remove("hidden");
+    rb.textContent = s.revealNextClue + " " + s.crowdDropsTo(fmt(game.fansNext));
+  } else rb.classList.add("hidden");
+
+  // Últimas comprobaciones por campo
+  const last = game.guesses[game.guesses.length - 1];
+  const mark = (sel, key) => {
+    sel.classList.remove("ok", "bad");
+    if (last && last.checks && last.checks[key] !== null && last.checks[key] !== undefined) {
+      sel.classList.add(last.checks[key] ? "ok" : "bad");
+    }
+  };
+  mark($("selA"), "teamA"); mark($("selB"), "teamB"); mark($("selC"), "comp"); mark($("selY"), "year");
+
+  $("answerCard").classList.toggle("hidden", game.finished);
+  const rc = $("resultCard");
+  if (game.finished) {
+    rc.classList.remove("hidden");
+    const r = game.reveal;
+    $("resultTitle").textContent = game.won ? s.youGotIt(fmt(game.fans), game.fillPct, game.cluesShown) : s.outOfAttempts;
+    $("resultBody").textContent = game.won ? s.comeBackWon : s.comeBackLost;
+    $("revealInfo").innerHTML =
+      "<p><b>" + s.itWas + "</b> " + localName("teamA", r.home) + " " + r.score + " " + localName("teamB", r.away) +
+      " · " + localName("comp", r.comp) + " · " + r.year + "</p>" +
+      "<p class='small'><b>" + s.goals + ":</b> " + r.goals + "</p>" +
+      "<p class='small'><b>" + s.venue + ":</b> " + r.venue + "</p>" +
+      "<p class='small'><b>" + s.whyFamous + ":</b> " + r.fact + "</p>";
+    $("shareBtn").textContent = s.copyResult;
+    $("replayBtn").textContent = s.replayBtn;
+    $("replayNote").textContent = s.replayNote;
+    $("replayBtn").classList.toggle("hidden", mode === "replay");
+    loadCommunity();
+  } else rc.classList.add("hidden");
+}
+
+async function loadCommunity() {
+  if (mode === "replay") { $("community").innerHTML = ""; return; }
+  try {
+    const c = await api("/api/community");
+    const s = t();
+    let html = "<h4>" + s.communityTitle + "</h4>";
+    if (!c.showPercentages) {
+      html += "<p class='small'>" + s.communityEarly(c.finished) + "</p>";
+      c.distribution.forEach((n, i) => { if (n) html += "<div class='bar'><span style='width:150px'>" + s.communitySolved(i + 1) + "</span><b>" + n + "</b></div>"; });
+      if (c.failed) html += "<div class='bar'><span style='width:150px'>" + s.communityFailed + "</span><b>" + c.failed + "</b></div>";
+    } else {
+      c.distribution.forEach((n, i) => {
+        html += "<div class='bar'><span style='width:150px'>" + s.communitySolved(i + 1) + "</span><div class='track'><div class='in' style='width:" + c.percentages.byClue[i] + "%'></div></div><b>" + c.percentages.byClue[i] + "%</b></div>";
+      });
+      html += "<div class='bar'><span style='width:150px'>" + s.communityFailed + "</span><div class='track'><div class='in' style='width:" + c.percentages.failed + "%'></div></div><b>" + c.percentages.failed + "%</b></div>";
+    }
+    $("community").innerHTML = html;
+  } catch { $("community").innerHTML = ""; }
+}
+
+async function loadToday() {
+  try {
+    game = await api("/api/today");
+    mode = "today";
+    render();
+  } catch { $("msg").textContent = t().loadError; }
+}
+
+$("guessBtn").addEventListener("click", async () => {
+  const body = { teamA: $("selA").value, teamB: $("selB").value, comp: $("selC").value, year: $("selY").value };
+  if (!body.teamA && !body.teamB && !body.comp && !body.year) { $("msg").textContent = t().fillAtLeastOne; return; }
+  try {
+    const r = await post(mode === "replay" ? "/api/replay/guess" : "/api/guess", body);
+    game = r.game;
+    const s = t();
+    if (!game.finished) {
+      $("msg").textContent = r.correctCount === r.filledCount && r.filledCount > 0 ? s.goodHunch : (r.correctCount > 0 ? s.partlyRight : s.notThat);
+    } else $("msg").textContent = "";
+    render();
+  } catch { $("msg").textContent = t().loadError; }
+});
+$("revealBtn").addEventListener("click", async () => {
+  try { game = await post(mode === "replay" ? "/api/replay/reveal" : "/api/reveal", {}); render(); }
+  catch { $("msg").textContent = t().loadError; }
+});
+$("replayBtn").addEventListener("click", async () => {
+  try { game = await post("/api/replay/start", {}); mode = "replay"; $("msg").textContent = ""; render(); }
+  catch { $("msg").textContent = t().loadError; }
+});
+$("shareBtn").addEventListener("click", async () => {
+  const s = t(); const r = game.reveal;
+  const text = game.won ? s.shareWon(fmt(game.fans), r.venue, game.fillPct, game.cluesShown) + " — playguessthematch.com" : s.shareLost + " — playguessthematch.com";
+  try { await navigator.clipboard.writeText(text); $("msg").textContent = s.copied; }
+  catch { $("msg").textContent = text; }
+});
+$("tabPractice").addEventListener("click", () => { $("practiceCard").classList.remove("hidden"); $("tabPractice").classList.add("on"); $("tabToday").classList.remove("on"); });
+$("backToday").addEventListener("click", () => { $("practiceCard").classList.add("hidden"); $("tabToday").classList.add("on"); $("tabPractice").classList.remove("on"); });
+$("tabToday").addEventListener("click", () => { $("practiceCard").classList.add("hidden"); $("tabToday").classList.add("on"); $("tabPractice").classList.remove("on"); if (mode === "replay") loadToday(); });
+$("langEn").addEventListener("click", () => { lang = "en"; localStorage.setItem("gtm-lang", "en"); loadToday(); });
+$("langEs").addEventListener("click", () => { lang = "es"; localStorage.setItem("gtm-lang", "es"); loadToday(); });
+$("statsBtn").addEventListener("click", async () => {
+  try {
+    const st = await api("/api/stats");
+    const s = t();
+    $("statsTitle").textContent = "📊 " + s.statistics;
+    $("statsGrid").innerHTML =
+      "<div class='stat'><b>" + st.played + "</b>" + s.played + "</div>" +
+      "<div class='stat'><b>" + st.wins + "</b>" + s.wins + "</div>" +
+      "<div class='stat'><b>" + st.winPct + "%</b>" + s.winPct + "</div>" +
+      "<div class='stat'><b>" + st.streak + "</b>" + s.streak + "</div>" +
+      "<div class='stat'><b>" + st.maxStreak + "</b>" + s.maxStreak + "</div>" +
+      "<div class='stat'><b>" + fmt(st.totalFans) + "</b>" + s.totalFans + "</div>";
+    $("cluesToWin").textContent = s.cluesToWin;
+    const max = Math.max(1, ...st.cluesDistribution);
+    $("statsDist").innerHTML = st.wins === 0
+      ? "<p class='small'>" + s.noWinsYet + "</p>"
+      : st.cluesDistribution.map((n, i) => "<div class='bar'><span style='width:70px'>" + (i + 1) + "</span><div class='track'><div class='in' style='width:" + Math.round((n / max) * 100) + "%'></div></div><b>" + n + "</b></div>").join("");
+    $("statsFooter").textContent = "";
+    $("statsModal").classList.add("open");
+  } catch { /* sin estadísticas todavía */ }
+});
+$("statsClose").addEventListener("click", () => $("statsModal").classList.remove("open"));
+
+render();
+loadToday();
+</script>
+</body>
+</html>
