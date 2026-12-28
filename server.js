@@ -37,11 +37,13 @@ const { TEAMS, COMPETITIONS, YEARS, MATCHES: BANK } = {
   MATCHES: MATCHES.matches,
 };
 
-// Catálogo Premium «jugar por equipo» (vista previa bloqueada): los clubes
-// y selecciones que el propietario eligió — España: los tres grandes;
-// Italia: SOLO Inter y Juventus (el AC Milan quedó fuera a petición expresa
-// del propietario); Premier League: el «big six»; y las selecciones
-// principales. Los conteos salen del banco real de esta instancia.
+// Catálogo Premium (vista previa bloqueada): modo «jugar por equipo» y modo
+// «partidos al azar ilimitados». Clubes que el propietario eligió — España:
+// los tres grandes; Italia: Inter, Juventus y AC Milan (este último
+// reincorporado a petición expresa del propietario el 2026-12-28, dejando sin
+// efecto su retirada anterior); Premier League: el «big six»; más Bayern
+// Munich y Paris Saint-Germain; y las selecciones principales. Los conteos
+// salen del banco real de esta instancia.
 const PREMIUM_CLUBS = [
   "Real Madrid",
   "Barcelona",
@@ -54,13 +56,17 @@ const PREMIUM_CLUBS = [
   "Manchester City",
   "Manchester United",
   "Tottenham Hotspur",
+  "AC Milan",
+  "Paris Saint-Germain",
+  "Bayern Munich",
 ];
-const PREMIUM_NATIONS = ["Spain", "England", "Brazil", "Argentina", "France"];
+const PREMIUM_NATIONS = ["Spain", "England", "Brazil", "Argentina", "France", "Italy", "Germany"];
 function premiumCatalog() {
   const countFor = (name) => BANK.filter((m) => m.home === name || m.away === name).length;
   return {
     clubs: PREMIUM_CLUBS.map((name) => ({ name, matchCount: countFor(name) })),
     nations: PREMIUM_NATIONS.map((name) => ({ name, matchCount: countFor(name) })),
+    totalMatches: BANK.length,
   };
 }
 
