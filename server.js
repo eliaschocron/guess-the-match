@@ -37,6 +37,33 @@ const { TEAMS, COMPETITIONS, YEARS, MATCHES: BANK } = {
   MATCHES: MATCHES.matches,
 };
 
+// Catálogo Premium «jugar por equipo» (vista previa bloqueada): los clubes
+// y selecciones que el propietario eligió — España: los tres grandes;
+// Italia: SOLO Inter y Juventus (el AC Milan quedó fuera a petición expresa
+// del propietario); Premier League: el «big six»; y las selecciones
+// principales. Los conteos salen del banco real de esta instancia.
+const PREMIUM_CLUBS = [
+  "Real Madrid",
+  "Barcelona",
+  "Atlético Madrid",
+  "Inter",
+  "Juventus",
+  "Arsenal",
+  "Chelsea",
+  "Liverpool",
+  "Manchester City",
+  "Manchester United",
+  "Tottenham Hotspur",
+];
+const PREMIUM_NATIONS = ["Spain", "England", "Brazil", "Argentina", "France"];
+function premiumCatalog() {
+  const countFor = (name) => BANK.filter((m) => m.home === name || m.away === name).length;
+  return {
+    clubs: PREMIUM_CLUBS.map((name) => ({ name, matchCount: countFor(name) })),
+    nations: PREMIUM_NATIONS.map((name) => ({ name, matchCount: countFor(name) })),
+  };
+}
+
 const MAX_ATTEMPTS = 6;
 // Puntuación por asistencia real: acertar con N pistas llena ese % del estadio.
 const FILL_PCTS = [100, 85, 70, 55, 40, 25];
@@ -440,6 +467,10 @@ const server = http.createServer(async (req, res) => {
 
     // --- API del juego ---
     if (pathname.startsWith("/api/")) {
+      // Catálogo Premium «por equipo»: público, solo conteos (sin respuestas).
+      if (pathname === "/api/premium" && req.method === "GET") {
+        return sendJson(res, 200, premiumCatalog());
+      }
       const body = req.method === "POST" ? await readBody(req) : {};
       const playerId = body.playerId || url.searchParams.get("playerId") || "";
       const lang = (body.lang || url.searchParams.get("lang") || "en") === "es" ? "es" : "en";

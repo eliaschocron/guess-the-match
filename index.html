@@ -38,6 +38,13 @@
   .modal{position:fixed;inset:0;background:rgba(3,8,18,.8);display:none;align-items:center;justify-content:center;padding:14px;z-index:10}
   .modal.open{display:flex}
   .modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto}
+  .teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+  .team{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#0e1e38;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;text-align:left}
+  .team .nm{font-weight:700}
+  .team .ct{color:var(--mut);font-size:12px}
+  .team.sel{border-color:var(--gold);background:#2a2410}
+  .team.sel .nm::after{content:" ✓";color:var(--gold)}
+  .seclabel{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 2px}
   .bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
   .bar .track{flex:1;height:12px;background:#0e1e38;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
   .bar .in{height:100%;background:var(--acc)}
@@ -66,7 +73,15 @@
   <div id="practiceCard" class="card hidden">
     <h3 id="practiceTitle" style="margin-top:0"></h3>
     <p id="practiceBody" class="small"></p>
+    <h4 id="byTeamTitle" style="margin:16px 0 4px"></h4>
+    <p id="byTeamBody" class="small" style="margin-top:0"></p>
+    <p class="seclabel" id="clubsLabel"></p>
+    <div class="teams" id="clubGrid"></div>
+    <p class="seclabel" id="nationsLabel"></p>
+    <div class="teams" id="nationGrid"></div>
+    <p class="small" id="teamStatus" role="status" style="text-align:center;min-height:18px"></p>
     <button class="primary" id="goPremium" type="button" disabled></button>
+    <p class="small" id="byTeamNote" style="text-align:center"></p>
     <button class="ghost" id="backToday" type="button"></button>
   </div>
 
@@ -134,8 +149,8 @@ let lang = localStorage.getItem("gtm-lang") === "es" ? "es" : "en";
 let mode = "today"; // today | replay
 let game = null;
 
-const TEAM_ES = {"AC Milan":"AC Milán","Atlético Madrid":"Atlético de Madrid","Barcelona":"FC Barcelona","Bayern Munich":"Bayern Múnich","Brazil":"Brasil","Croatia":"Croacia","England":"Inglaterra","France":"Francia","Germany":"Alemania","Inter":"Inter de Milán","Italy":"Italia","Monaco":"Mónaco","Napoli":"Nápoles","Netherlands":"Países Bajos","Porto":"Oporto","Spain":"España"};
-const COMP_ES = {"FIFA World Cup":"Mundial","La Liga":"LaLiga","UEFA Champions League":"Champions League","UEFA Euro":"Eurocopa","UEFA Europa League":"Liga Europa"};
+const TEAM_ES = {"AC Milan":"AC Milán","Atlético Madrid":"Atlético de Madrid","Barcelona":"FC Barcelona","Bayern Munich":"Bayern Múnich","Belgium":"Bélgica","Brazil":"Brasil","Croatia":"Croacia","England":"Inglaterra","France":"Francia","Germany":"Alemania","Inter":"Inter de Milán","Italy":"Italia","Japan":"Japón","Monaco":"Mónaco","Morocco":"Marruecos","Napoli":"Nápoles","Netherlands":"Países Bajos","Porto":"Oporto","Russia":"Rusia","Saudi Arabia":"Arabia Saudí","Slovakia":"Eslovaquia","South Korea":"Corea del Sur","Spain":"España","Switzerland":"Suiza","Wales":"Gales","Wolfsburg":"Wolfsburgo"};
+const COMP_ES = {"FIFA Club World Cup":"Mundial de Clubes","FIFA World Cup":"Mundial","La Liga":"LaLiga","UEFA Champions League":"Champions League","UEFA Euro":"Eurocopa","UEFA Europa League":"Liga Europa"};
 function localName(field, canonical) {
   if (lang !== "es" || !canonical) return canonical;
   if (field === "comp") return COMP_ES[canonical] || canonical;
@@ -144,14 +159,22 @@ function localName(field, canonical) {
 
 const T = {
   en: {
-    tagline: "One famous football match a day. Six clues, revealed one by one. How few do you need?",
+    tagline: "One famous football match a day. Six clues, revealed one by one. How few do you need? Every match is from this century — played in the year 2000 or later.",
     matchOfTheDay: "Match of the Day", practice: "Practice", premium: "Premium",
     practiceTitle: "Practice is Premium",
-    practiceBody: "The full bank of 30 classic matches, playable whenever you like, unlocks with Premium. Match of the Day stays free, every day.",
+    practiceBody: "The full bank of 100+ classic matches — all from the 21st century (year 2000 onwards) — playable whenever you like, unlocks with Premium. Match of the Day stays free, every day.",
     goPremium: "Go Premium — coming soon", backToToday: "Back to today's match",
+    byTeamTitle: "Play by team",
+    byTeamBody: "Pick a club or a national team and only matches featuring them will come up — their finals, comebacks and classics, on repeat. Tap one to preview your pick.",
+    clubsLabel: "Clubs", nationsLabel: "National teams",
+    matchesInBank: (n) => n === 1 ? "1 match in the bank" : n + " matches in the bank",
+    moreMatchesComing: "More matches coming soon",
+    tapTeamHint: "Tap a team above to select it — playing its matches is Premium.",
+    playOnlyTeam: (name) => "Play only " + name + " matches",
+    byTeamLockedNote: "This is a preview of a Premium mode. The picker works, but playing unlocks only when Premium launches — no payment is taken yet.",
     howItWorksTitle: "How it works",
-    howItWorksBody: "You start with one clue and six attempts. Revealing another clue — or making a guess, even a partial one with just a single team filled in — brings the next one out. Your score is the crowd: every match was played in a real stadium, and solving it fills that stadium. Solve it on the first clue for a 100% sell-out; every extra clue empties more of the stands — 85%, 70%, 55%, 40%, down to 25% on the last clue — and the maximum attendance is on show from the start, so the size of the ground is a hint in itself. You only solve the match when all four parts are filled in and right.",
-    footerLine: "Guess the Match — one match a day, free forever.",
+    howItWorksBody: "You start with one clue and six attempts. Revealing another clue — or making a guess, even a partial one with just a single team filled in — brings the next one out. Your score is the crowd: every match was played in a real stadium, and solving it fills that stadium. Solve it on the first clue for a 100% sell-out; every extra clue empties more of the stands — 85%, 70%, 55%, 40%, down to 25% on the last clue — and the maximum attendance is on show from the start, so the size of the ground is a hint in itself. You only solve the match when all four parts are filled in and right. The bank holds more than 100 famous matches — and every single one is from this century: all of them were played in the year 2000 or later, so there are no black-and-white-era classics to guess. Match of the Day is free and the same for everyone; your statistics and streak are saved, so you can watch them grow day after day. Practice — the full bank of matches, on demand — arrives with Premium, including playing by team: pick a club or a national team and only their matches come up.",
+    footerLine: "Guess the Match — one match a day, free forever. All matches from the 21st century (year 2000 onwards).",
     attempts: "Attempts left:", maxAttendance: (n) => "Maximum attendance: " + n,
     clueLocked: (n) => "Clue " + n + " — locked",
     revealNextClue: "Reveal next clue", crowdDropsTo: (n) => "(crowd drops to " + n + ")",
@@ -183,14 +206,22 @@ const T = {
     loading: "Loading today's match…", loadError: "Couldn't load today's match.",
   },
   es: {
-    tagline: "Un partido de fútbol famoso al día. Seis pistas, una a una. ¿Con cuántas lo aciertas?",
+    tagline: "Un partido de fútbol famoso al día. Seis pistas, reveladas una a una. ¿Con cuántas lo aciertas? Todos los partidos son de este siglo: del año 2000 en adelante.",
     matchOfTheDay: "Partido del día", practice: "Práctica", premium: "Premium",
     practiceTitle: "La práctica es Premium",
-    practiceBody: "El banco completo de 30 partidos clásicos, para jugar cuando quieras, se desbloquea con Premium. El partido del día sigue gratis, cada día.",
+    practiceBody: "Todo el banco de más de 100 partidos clásicos — todos del siglo XXI (año 2000 en adelante) —, para jugar cuando quieras, se desbloquea con Premium. El Partido del día sigue siendo gratis, cada día.",
     goPremium: "Hazte Premium — próximamente", backToToday: "Volver al partido de hoy",
+    byTeamTitle: "Juega por equipo",
+    byTeamBody: "Elige un club o una selección y solo te saldrán partidos de ese equipo: sus finales, remontadas y clásicos, una y otra vez. Toca uno para ver tu elección.",
+    clubsLabel: "Clubes", nationsLabel: "Selecciones",
+    matchesInBank: (n) => n === 1 ? "1 partido en el banco" : n + " partidos en el banco",
+    moreMatchesComing: "Más partidos próximamente",
+    tapTeamHint: "Toca un equipo arriba para seleccionarlo — jugar sus partidos es Premium.",
+    playOnlyTeam: (name) => "Jugar solo partidos de " + name,
+    byTeamLockedNote: "Esto es una vista previa de un modo Premium. El selector funciona, pero jugar se desbloquea solo cuando salga Premium — todavía no se cobra nada.",
     howItWorksTitle: "Cómo funciona",
-    howItWorksBody: "Empiezas con una pista y seis intentos. Revelar otra pista — o hacer una apuesta, aunque sea parcial con un solo equipo — saca la siguiente. Tu puntuación es el público: cada partido se jugó en un estadio real, y acertarlo llena ese estadio. Acierta con la primera pista y es un lleno del 100%; cada pista extra vacía más las gradas — 85%, 70%, 55%, 40%, hasta el 25% en la última — y la asistencia máxima se ve desde el principio, así que el tamaño del estadio ya es una pista en sí. Solo resuelves el partido cuando las cuatro partes están rellenas y correctas.",
-    footerLine: "Guess the Match — un partido al día, gratis para siempre.",
+    howItWorksBody: "Empiezas con una pista y seis intentos. Revelar otra pista — o hacer una apuesta, aunque sea parcial con un solo equipo rellenado — hace salir la siguiente. Tu puntuación es el público: cada partido se jugó en un estadio real, y resolverlo llena ese estadio. Acertarlo con la primera pista es un lleno absoluto (100%); cada pista extra vacía más grada — 85%, 70%, 55%, 40%, hasta el 25% con la última pista — y el aforo máximo se muestra desde el principio, así que el tamaño del estadio ya es una pista en sí mismo. Solo resuelves el partido cuando las cuatro partes están rellenadas y son correctas. El banco guarda más de 100 partidos famosos — y todos son de este siglo: todos se jugaron en el año 2000 o después, así que no hay ningún clásico en blanco y negro que adivinar. El Partido del día es gratis y el mismo para todos; tus estadísticas y tu racha se guardan, para que las veas crecer día a día. La práctica — todo el banco de partidos, cuando quieras — llega con Premium, incluido jugar por equipo: elige un club o una selección y solo salen sus partidos.",
+    footerLine: "Guess the Match — un partido al día, gratis para siempre. Todos los partidos son del siglo XXI (año 2000 en adelante).",
     attempts: "Intentos restantes:", maxAttendance: (n) => "Asistencia máxima: " + n,
     clueLocked: (n) => "Pista " + n + " — bloqueada",
     revealNextClue: "Revelar la siguiente pista", crowdDropsTo: (n) => "(el público baja a " + n + ")",
@@ -258,7 +289,12 @@ function render() {
   $("tabPractice").innerHTML = s.practice + '<span class="lock">' + s.premium + "</span>";
   $("practiceTitle").textContent = s.practiceTitle;
   $("practiceBody").textContent = s.practiceBody;
-  $("goPremium").textContent = s.goPremium;
+  $("byTeamTitle").textContent = s.byTeamTitle;
+  $("byTeamBody").textContent = s.byTeamBody;
+  $("clubsLabel").textContent = s.clubsLabel;
+  $("nationsLabel").textContent = s.nationsLabel;
+  $("byTeamNote").textContent = s.byTeamLockedNote;
+  renderTeams();
   $("backToday").textContent = s.backToToday;
   $("howTitle").textContent = s.howItWorksTitle;
   $("howBody").textContent = s.howItWorksBody;
@@ -331,6 +367,63 @@ function render() {
   } else rc.classList.add("hidden");
 }
 
+// ---------- Premium: selector «jugar por equipo» (vista previa bloqueada) ----------
+let premiumCatalog = null;
+let selectedTeam = null;
+
+async function loadPremium() {
+  if (premiumCatalog) { renderTeams(); return; }
+  try {
+    const res = await fetch("/api/premium");
+    if (!res.ok) throw new Error("premium " + res.status);
+    premiumCatalog = await res.json();
+    renderTeams();
+  } catch { /* sin catálogo: la tarjeta Premium se queda con los textos */ }
+}
+
+function renderTeams() {
+  const s = t();
+  const status = $("teamStatus");
+  const btn = $("goPremium");
+  if (!status || !btn) return;
+  const mk = (team) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "team" + (selectedTeam === team.name ? " sel" : "");
+    b.setAttribute("aria-pressed", selectedTeam === team.name ? "true" : "false");
+    const nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = localName("teamA", team.name) + " 🔒";
+    const ct = document.createElement("span");
+    ct.className = "ct";
+    ct.textContent = team.matchCount === 0 ? s.moreMatchesComing : s.matchesInBank(team.matchCount);
+    b.appendChild(nm); b.appendChild(ct);
+    b.addEventListener("click", () => {
+      selectedTeam = selectedTeam === team.name ? null : team.name;
+      renderTeams();
+    });
+    return b;
+  };
+  const cg = $("clubGrid"), ng = $("nationGrid");
+  cg.innerHTML = ""; ng.innerHTML = "";
+  if (premiumCatalog) {
+    premiumCatalog.clubs.forEach((team) => cg.appendChild(mk(team)));
+    premiumCatalog.nations.forEach((team) => ng.appendChild(mk(team)));
+  }
+  if (selectedTeam) {
+    const all = premiumCatalog ? [...premiumCatalog.clubs, ...premiumCatalog.nations] : [];
+    const team = all.find((x) => x.name === selectedTeam);
+    const name = localName("teamA", selectedTeam);
+    status.textContent = team
+      ? (team.matchCount === 0 ? name + " · " + s.moreMatchesComing : name + " · " + s.matchesInBank(team.matchCount))
+      : name;
+    btn.textContent = "🔒 " + s.playOnlyTeam(name);
+  } else {
+    status.textContent = s.tapTeamHint;
+    btn.textContent = s.goPremium;
+  }
+}
+
 async function loadCommunity() {
   if (mode === "replay") { $("community").innerHTML = ""; return; }
   try {
@@ -386,7 +479,7 @@ $("shareBtn").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(text); $("msg").textContent = s.copied; }
   catch { $("msg").textContent = text; }
 });
-$("tabPractice").addEventListener("click", () => { $("practiceCard").classList.remove("hidden"); $("tabPractice").classList.add("on"); $("tabToday").classList.remove("on"); });
+$("tabPractice").addEventListener("click", () => { $("practiceCard").classList.remove("hidden"); $("tabPractice").classList.add("on"); $("tabToday").classList.remove("on"); loadPremium(); });
 $("backToday").addEventListener("click", () => { $("practiceCard").classList.add("hidden"); $("tabToday").classList.add("on"); $("tabPractice").classList.remove("on"); });
 $("tabToday").addEventListener("click", () => { $("practiceCard").classList.add("hidden"); $("tabToday").classList.add("on"); $("tabPractice").classList.remove("on"); if (mode === "replay") loadToday(); });
 $("langEn").addEventListener("click", () => { lang = "en"; localStorage.setItem("gtm-lang", "en"); loadToday(); });
