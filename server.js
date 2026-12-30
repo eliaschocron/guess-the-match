@@ -349,6 +349,17 @@ function scheduleDbPush() {
   }, 4000);
 }
 
+// Subida inmediata, sin esperar al diferido: se usa cuando una partida
+// termina, para que ni un reinicio brusco en los 4 s siguientes la pierda.
+function pushDbNow() {
+  if (!GH_ON) return;
+  if (dbPushTimer) {
+    clearTimeout(dbPushTimer);
+    dbPushTimer = null;
+  }
+  ghSaveDb();
+}
+
 if (GH_ON) {
   ghLoadDb().catch((e) => console.error("[games-db] carga inicial falló:", e.message));
 }
@@ -749,8 +760,13 @@ const server = http.createServer(async (req, res) => {
         }
         const result = applyGuess(s, match, body);
         if (result.error) return sendJson(res, 400, { error: "empty" });
-        if (s.finished) recordFinished(s, lang);
-        saveDb();
+        if (s.finished) {
+          recordFinished(s, lang);
+          saveDbNow();
+          pushDbNow();
+        } else {
+          saveDb();
+        }
         return sendJson(res, 200, { game: gameState(s, match, index, lang), ...result });
       }
       if (pathname === "/api/reveal" && req.method === "POST") {
