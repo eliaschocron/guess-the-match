@@ -102,6 +102,7 @@ let db = loadDb();
 let saveTimer = null;
 function saveDb() {
   // Escritura diferida y atómica (tmp + rename) para no bloquear en cada jugada.
+  scheduleDbPush();
   if (saveTimer) return;
   saveTimer = setTimeout(() => {
     saveTimer = null;
@@ -111,6 +112,7 @@ function saveDb() {
   }, 50);
 }
 function saveDbNow() {
+  scheduleDbPush();
   if (saveTimer) {
     clearTimeout(saveTimer);
     saveTimer = null;
@@ -243,6 +245,112 @@ if (GH_ON) {
   ghLoadInterest()
     .then((list) => console.log(`[premium-interest] lista externa cargada: ${list.length} correos`))
     .catch((e) => console.error("[premium-interest] carga inicial falló:", e.message));
+}
+
+// ---------- Base de datos externa (repo privado de GitHub) ----------
+// El disco de Render (plan Free) es efímero: cuando la instancia se duerme o
+// se redespliega, games.json desaparece y los jugadores «no han jugado hoy»
+// aunque hayan jugado por la mañana. Para que eso no pase, la base entera
+// (partidas, sesiones y replays) se replica en el mismo repo privado que la
+// lista Premium, en el archivo GH_DB_FILE. Al arrancar se fusiona lo de
+// GitHub con lo local, y cada guardado local programa una subida diferida.
+// Sin las variables GH_*, todo sigue como antes (solo disco local).
+const GH_DB_FILE = process.env.GH_DB_FILE || "games-db.json";
+let dbSha = null;
+let dbLoaded = false;
+let dbPushTimer = null;
+let dbPushing = false;
+
+function sessionScore(s) {
+  return (s.finished ? 1000 : 0) + (s.cluesShown || 0) * 10 + (s.attemptsUsed || 0);
+}
+
+async function ghLoadDb() {
+  const r = await ghRequest("GET", `/repos/${GH_REPO}/contents/${GH_DB_FILE}`);
+  if (r.status === 200 && r.json && r.json.content) {
+    const parsed = JSON.parse(Buffer.from(r.json.content, "base64").toString("utf8"));
+    dbSha = r.json.sha || null;
+    const remoteGames = Array.isArray(parsed.games) ? parsed.games : [];
+    const key = (g) => [g.playerId, g.date, g.matchId, g.finishedAt].join("|");
+    const seen = new Set(db.games.map(key));
+    for (const g of remoteGames) {
+      if (!seen.has(key(g))) {
+        db.games.push(g);
+        seen.add(key(g));
+      }
+    }
+    const remoteSessions = parsed.sessions && typeof parsed.sessions === "object" ? parsed.sessions : {};
+    for (const [k, s] of Object.entries(remoteSessions)) {
+      if (!db.sessions[k] || sessionScore(s) > sessionScore(db.sessions[k])) db.sessions[k] = s;
+    }
+    const remoteReplays = parsed.replays && typeof parsed.replays === "object" ? parsed.replays : {};
+    for (const [k, v] of Object.entries(remoteReplays)) {
+      if (!db.replays[k]) db.replays[k] = v;
+    }
+    dbLoaded = true;
+    saveDbNow();
+    console.log(
+      `[games-db] base externa fusionada: ${db.games.length} partidas, ${Object.keys(db.sessions).length} sesiones`
+    );
+  } else if (r.status === 404) {
+    dbSha = null;
+    dbLoaded = true;
+    scheduleDbPush();
+  } else {
+    throw new Error("GitHub GET " + r.status);
+  }
+}
+
+async function ghSaveDb() {
+  if (dbPushing) {
+    scheduleDbPush();
+    return;
+  }
+  dbPushing = true;
+  try {
+    const snapshot = JSON.stringify(
+      { games: db.games, sessions: db.sessions, replays: db.replays },
+      null,
+      2
+    );
+    const put = () => {
+      const payload = {
+        message: "Base del juego: actualización",
+        content: Buffer.from(snapshot, "utf8").toString("base64"),
+      };
+      if (dbSha) payload.sha = dbSha;
+      return ghRequest("PUT", `/repos/${GH_REPO}/contents/${GH_DB_FILE}`, payload);
+    };
+    let r = await put();
+    if (r.status === 409 || r.status === 422) {
+      // Sha desactualizado: refrescarlo y reintentar una vez con el mismo snapshot.
+      const g = await ghRequest("GET", `/repos/${GH_REPO}/contents/${GH_DB_FILE}`);
+      if (g.status === 200 && g.json) dbSha = g.json.sha || null;
+      r = await put();
+    }
+    if (r.status === 200 || r.status === 201) {
+      if (r.json && r.json.content && r.json.content.sha) dbSha = r.json.content.sha;
+    } else {
+      console.error("[games-db] GitHub PUT devolvió " + r.status);
+    }
+  } catch (e) {
+    console.error("[games-db] subida falló:", e.message);
+  } finally {
+    dbPushing = false;
+  }
+}
+
+function scheduleDbPush() {
+  if (!GH_ON) return;
+  if (dbPushTimer) return;
+  dbPushTimer = setTimeout(() => {
+    dbPushTimer = null;
+    ghSaveDb();
+  }, 4000);
+}
+
+if (GH_ON) {
+  ghLoadDb().catch((e) => console.error("[games-db] carga inicial falló:", e.message));
 }
 
 // ---------- Utilidades del juego ----------
